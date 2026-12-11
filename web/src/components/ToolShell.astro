@@ -1,0 +1,36 @@
+---
+type Props = {
+  title: string;
+  description: string;
+  effect: string;
+  accepted: string;
+  toolId: string;
+};
+
+const { title, description, effect, accepted, toolId } = Astro.props;
+---
+
+<main id="main" class="container tool-page" data-tool-page={toolId}>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/image/">Image tools</a>
+  </nav>
+  <header class="tool-head">
+    <h1>{title}</h1>
+    <p class="tool-lede">{description}</p>
+    <dl class="tool-facts">
+      <div>
+        <dt>Accepted here</dt>
+        <dd>{accepted}</dd>
+      </div>
+      <div>
+        <dt>What happens to the file</dt>
+        <dd>{effect}</dd>
+      </div>
+      <div>
+        <dt>Where it runs</dt>
+        <dd>In this tab. Nothing is uploaded.</dd>
+      </div>
+    </dl>
+  </header>
+  <slot />
+</main>

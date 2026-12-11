@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import MetadataTool from '../../components/tools/MetadataTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('metadata');
+if (!tool) throw new Error('Missing tool data: metadata');
+---
+
+<Base
+  title="Read image EXIF, camera and GPS metadata | SwiftUtils"
+  description="Inspect EXIF, camera, capture, dimensions and colour profile data in the tab. GPS coordinates are shown as a warning, never as a quiet table row."
+  path="/image/metadata"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Inspect image metadata"
+    description="Read EXIF, camera, dimensions and colour profile. GPS coordinates are called out as a warning."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <MetadataTool client:visible />
+  </ToolShell>
+</Base>

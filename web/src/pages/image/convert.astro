@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import ConvertTool from '../../components/tools/ConvertTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('convert');
+if (!tool) throw new Error('Missing tool data: convert');
+---
+
+<Base
+  title="Convert PNG, JPEG, WebP or AVIF | SwiftUtils"
+  description="Convert an image between PNG, JPEG, WebP and AVIF in the tab, with the transparency rule for the chosen target stated up front."
+  path="/image/convert"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Convert an image"
+    description="Write the same pixels as PNG, JPEG, WebP or AVIF. The transparency rule for the chosen target sits under the control."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <ConvertTool client:visible />
+  </ToolShell>
+</Base>

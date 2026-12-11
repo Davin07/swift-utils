@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import CropTool from '../../components/tools/CropTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('crop');
+if (!tool) throw new Error('Missing tool data: crop');
+---
+
+<Base
+  title="Crop an image to 1:1, 4:5, 16:9 or 9:16 | SwiftUtils"
+  description="Drag a free crop box or snap to 1:1, 4:5, 16:9 and 9:16. The crop box is keyboard operable and every file stays in the tab."
+  path="/image/crop"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Crop an image"
+    description="Drag a free crop box or snap to 1:1, 4:5, 16:9 or 9:16. The box is keyboard operable."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <CropTool client:visible />
+  </ToolShell>
+</Base>

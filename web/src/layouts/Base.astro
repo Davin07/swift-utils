@@ -1,0 +1,108 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+
+type Props = {
+  title: string;
+  description: string;
+  path: string;
+  ogType?: string;
+  toolId?: string;
+  noindex?: boolean;
+};
+
+const {
+  title,
+  description,
+  path,
+  ogType = 'website',
+  toolId,
+  noindex = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://swiftutils.app');
+const canonical = new URL(path, site).href;
+const ogImage = new URL('/og.png', site).href;
+const section = path.startsWith('/image') || path.startsWith('/images') ? 'image' : path.startsWith('/about') ? 'about' : 'home';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="SwiftUtils" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#f7f5ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <style is:inline>
+      html,
+      body {
+        overflow-x: clip;
+      }
+    </style>
+  </head>
+  <body data-tool-id={toolId}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="/" aria-label="SwiftUtils home">Swift<span>Utils</span></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="/image/" aria-current={section === 'image' ? 'page' : undefined}>Image</a>
+          <a href="/about/" aria-current={section === 'about' ? 'page' : undefined}>About</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Every tool runs in this tab. No upload, no account, no server calls.</p>
+        <p><a href="/about/">How it works</a></p>
+      </div>
+    </footer>
+
+    {toolId ? (
+      <script is:inline>
+        (() => {
+          try {
+            const key = 'swiftutils:recent';
+            const id = document.body.dataset.toolId;
+            if (!id) return;
+            const current = JSON.parse(localStorage.getItem(key) || '[]');
+            const list = Array.isArray(current) ? current.filter((item) => typeof item === 'string' && item !== id) : [];
+            localStorage.setItem(key, JSON.stringify([id, ...list].slice(0, 5)));
+          } catch {
+            /* Storage can be disabled; recents simply stay empty. */
+          }
+        })();
+      </script>
+    ) : null}
+
+    <script>
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        window.addEventListener('load', () => {
+          void navigator.serviceWorker.register('/sw.js').catch(() => {
+            /* Offline caching is an enhancement; the tools work without it. */
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

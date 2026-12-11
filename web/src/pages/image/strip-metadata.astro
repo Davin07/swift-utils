@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import StripTool from '../../components/tools/StripTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('strip-metadata');
+if (!tool) throw new Error('Missing tool data: strip-metadata');
+---
+
+<Base
+  title="Strip EXIF and GPS metadata from an image | SwiftUtils"
+  description="Remove EXIF, GPS, XMP and comments from an image in the tab. JPEG files are stripped losslessly; other formats are re-encoded and labelled as such."
+  path="/image/strip-metadata"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Strip metadata"
+    description="Remove EXIF, GPS, XMP and comments. JPEG files are stripped losslessly; other formats are re-encoded and labelled as such."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <StripTool client:visible />
+  </ToolShell>
+</Base>

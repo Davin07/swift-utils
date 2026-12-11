@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'About SwiftUtils: local image work, no upload';
+const description =
+  'How SwiftUtils keeps every file in the browser tab: no upload, no account, no analytics, no external fonts, and a service worker for repeat visits.';
+---
+
+<Base title={title} description={description} path="/about/">
+  <main id="main" class="container prose-page">
+    <h1>Everything runs in this tab</h1>
+    <p>
+      SwiftUtils reads the file you drop, works on it with the browser’s own decoder and canvas, and hands the result
+      back as a download. The bytes never cross the network. There is no account and no server-side processing.
+    </p>
+    <p>
+      The page loads no analytics script, no external font and no third-party code at runtime. The fonts, the widget
+      code and the service worker all come from this site.
+    </p>
+
+    <h2>What is out of scope</h2>
+    <ul class="fact-list">
+      <li>HEIC and HEIF photos need a platform codec. The tools name the limitation instead of failing silently.</li>
+      <li>RAW camera files are not decoded. Export to JPEG or PNG first.</li>
+      <li>PDF and Word tools are planned for later waves and are not built yet.</li>
+    </ul>
+
+    <h2>What happens to a JPEG</h2>
+    <p>
+      Stripping metadata from a JPEG is lossless: the compressed image data and the embedded ICC colour profile are
+      copied byte for byte, while the EXIF, XMP, IPTC and comment segments are removed. Every other format is
+      re-encoded through a canvas, which drops the metadata and the colour profile with it. Each tool states which path
+      it takes before you download.
+    </p>
+
+    <h2>What is stored</h2>
+    <p>
+      Favorites and recent tools live in this browser’s localStorage. Nothing else is persisted, and clearing site data
+      removes both lists.
+    </p>
+
+    <h2>Offline</h2>
+    <p>
+      A small service worker caches the shell and the tool pages you have opened, so a repeat visit works without a
+      network. It does not cache uploaded files because there are no uploaded files.
+    </p>
+
+    <h2>Formats in this release</h2>
+    <ul class="fact-list">
+      <li>Read and write: JPEG, PNG, WebP, AVIF.</li>
+      <li>Read on the first frame: GIF and BMP.</li>
+      <li>Not supported: HEIC, HEIF and RAW.</li>
+    </ul>
+  </main>
+</Base>

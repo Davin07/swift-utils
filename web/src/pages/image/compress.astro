@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import CompressTool from '../../components/tools/CompressTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('compress');
+if (!tool) throw new Error('Missing tool data: compress');
+---
+
+<Base
+  title="Compress an image in your browser | SwiftUtils"
+  description="Lower a JPEG, PNG, WebP or AVIF byte count with a quality slider and compare the result size with the original before downloading."
+  path="/image/compress"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Compress an image"
+    description="Drop an image, pick a format and quality, and compare the result size with the original before you download."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <CompressTool client:visible />
+  </ToolShell>
+</Base>
