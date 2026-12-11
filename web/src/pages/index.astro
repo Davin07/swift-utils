@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Hub from '../components/Hub';
+import { TOOLS } from '../data/tools';
+
+const title = 'SwiftUtils: image tools that run in your browser';
+const description =
+  'Compress, convert, resize, crop, rotate and strip metadata from images in the tab. No upload, no account, no server calls.';
+---
+
+<Base title={title} description={description} path="/">
+  <main id="main" class="container">
+    <header class="masthead">
+      <h1>Image tools that never leave the tab</h1>
+      <p class="masthead-lede">Eight image tools run in this tab. No upload, no account.</p>
+    </header>
+    <Hub client:visible tools={TOOLS} variant="hub" />
+  </main>
+</Base>

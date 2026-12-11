@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hub from '../../components/Hub';
+import { IMAGE_TOOLS } from '../../data/tools';
+
+const title = 'Image tools: compress, convert, resize, crop | SwiftUtils';
+const description =
+  'Every image tool in one list: compress, convert, resize, crop, rotate, inspect metadata, strip metadata and batch convert. All local.';
+---
+
+<Base title={title} description={description} path="/image/">
+  <main id="main" class="container">
+    <header class="masthead">
+      <h1>Image tools</h1>
+      <p class="masthead-lede">Eight tools, each loading as it reaches the viewport.</p>
+    </header>
+    <Hub client:visible tools={IMAGE_TOOLS} variant="image" />
+  </main>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import BatchTool from '../../components/tools/BatchTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('batch');
+if (!tool) throw new Error('Missing tool data: batch');
+---
+
+<Base
+  title="Batch convert images to one ZIP | SwiftUtils"
+  description="Add up to 40 images, convert them in the tab, and take one ZIP with the total size before and after. No upload."
+  path="/images/batch"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Batch convert images"
+    description="Add up to 40 images, convert them in the tab, and take one ZIP with the total size before and after."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <BatchTool client:visible />
+  </ToolShell>
+</Base>

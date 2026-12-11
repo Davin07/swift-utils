@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import ResizeTool from '../../components/tools/ResizeTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('resize');
+if (!tool) throw new Error('Missing tool data: resize');
+---
+
+<Base
+  title="Resize an image in pixels or percent | SwiftUtils"
+  description="Set a width and height in pixels or scale by percent, lock the aspect ratio, and keep the source format. Runs in the tab."
+  path="/image/resize"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Resize an image"
+    description="Set a width and height in pixels or scale by percent. The aspect ratio lock keeps the image from stretching."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <ResizeTool client:visible />
+  </ToolShell>
+</Base>

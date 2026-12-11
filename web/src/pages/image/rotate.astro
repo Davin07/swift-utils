@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import RotateTool from '../../components/tools/RotateTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('rotate');
+if (!tool) throw new Error('Missing tool data: rotate');
+---
+
+<Base
+  title="Rotate, flip or straighten an image | SwiftUtils"
+  description="Quarter turns, horizontal and vertical flips, and a ±15° straighten, applied in one encode inside the browser tab."
+  path="/image/rotate"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Rotate, flip and straighten"
+    description="Quarter turns, horizontal and vertical flips, and a ±15° straighten, applied to the download in one encode."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+  >
+    <RotateTool client:visible />
+  </ToolShell>
+</Base>
