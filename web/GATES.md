@@ -323,8 +323,8 @@ CHECK: branch `feat/pdf-word-tools` pushed; PR against `master`, not merged, not
 
 EXPECT: PR URL, head commit, green checks.
 
-EVIDENCE: https://github.com/Davin07/swift-utils/pull/2 · head `095c2b98a1` · base `master`
-(`3385f58`) · OPEN / MERGEABLE / CLEAN · no deploy, no merge.
+EVIDENCE: https://github.com/Davin07/swift-utils/pull/2 · base `master` (`3385f58`) ·
+OPEN / MERGEABLE / CLEAN · three commits (`003112a`, `095c2b9`, `23ae347`) · no deploy, no merge.
 
 ## Known limitations, stated in the UI
 
