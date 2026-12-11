@@ -72,6 +72,34 @@ test('convert: HEIC is refused with a reason', async ({ page }) => {
   await expect(page.getByText('HEIC and HEIF photos are not supported', { exact: false })).toBeVisible();
 });
 
+test('resize: percent mode downloads 600 x 400', async ({ page }) => {
+  const original = await makeJpeg(page, 1200, 800, 0.9);
+  await page.goto('/image/resize');
+  await page.locator('.dropzone input[type=file]').setInputFiles({
+    name: 'sample.jpg',
+    mimeType: 'image/jpeg',
+    buffer: original,
+  });
+
+  await page.getByRole('button', { name: 'Percent' }).click();
+  const slider = page.locator('#resize-percent');
+  await slider.fill('50');
+  await slider.focus();
+  expect(await slider.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('none');
+
+  const downloadButton = page.getByRole('button', { name: /Download sample-600x400\.jpg/ });
+  await expect(downloadButton).toBeEnabled({ timeout: 20_000 });
+
+  const [download] = await Promise.all([page.waitForEvent('download'), downloadButton.click()]);
+  const outputPath = await download.path();
+  expect(outputPath).not.toBeNull();
+  const output = await readFile(outputPath as string);
+
+  const size = await decodeDimensions(page, output);
+  expect(size).toEqual({ width: 600, height: 400 });
+  expect(output.length).not.toBe(original.length);
+});
+
 test('batch: one ZIP holds every converted file', async ({ page }) => {
   const jpeg = await makeJpeg(page, 800, 600, 0.9);
   await page.goto('/images/batch');

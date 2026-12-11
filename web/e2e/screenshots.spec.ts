@@ -72,6 +72,21 @@ test.describe('screenshots', () => {
         await settle(page);
         await page.screenshot({ path: `${SHOTS}/compress-${suffix}.png`, fullPage: true });
 
+        await page.goto('/image/resize');
+        await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'sample.jpg', mimeType: 'image/jpeg', buffer: jpeg });
+        await page.getByRole('button', { name: 'Percent' }).click();
+        const resizeSlider = page.locator('#resize-percent');
+        await resizeSlider.fill('75');
+        // Keyboard input puts the range in :focus-visible so the thumb ring is captured.
+        await resizeSlider.press('ArrowRight');
+        await resizeSlider.press('ArrowLeft');
+        await page.waitForFunction(() => {
+          const button = document.querySelector('button[aria-label^="Download sample-900x600"]');
+          return button instanceof HTMLButtonElement && !button.disabled;
+        });
+        await settle(page);
+        await page.screenshot({ path: `${SHOTS}/resize-${suffix}.png`, fullPage: true });
+
         await page.goto('/image/crop');
         await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'sample.jpg', mimeType: 'image/jpeg', buffer: jpeg });
         await page.locator('#crop-ratio').selectOption('1:1');

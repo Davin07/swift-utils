@@ -22,7 +22,8 @@ const {
   noindex = false,
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://swiftutils.app');
+const site = Astro.site;
+if (!site) throw new Error('Set `site` in astro.config.mjs before building.');
 const canonical = new URL(path, site).href;
 const ogImage = new URL('/og.png', site).href;
 const section = path.startsWith('/image') || path.startsWith('/images') ? 'image' : path.startsWith('/about') ? 'about' : 'home';
