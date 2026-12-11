@@ -13,6 +13,8 @@ test('no request leaves the site origin', async ({ page }) => {
   await page.goto('/image/compress');
   await page.goto('/image/metadata');
   await page.goto('/images/batch');
+  await page.goto('/pdf/merge');
+  await page.goto('/word/docx-to-markdown');
 
   expect(external).toEqual([]);
 });

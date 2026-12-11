@@ -262,7 +262,7 @@ export function BatchTool() {
             />
           </ControlRow>
 
-          <button type="button" className="btn btn-secondary" disabled={busy || processable.length === 0} onClick={() => void processAll()}>
+          <button type="button" className="btn btn-primary" disabled={busy || processable.length === 0} onClick={() => void processAll()}>
             {busy ? `Working… ${working} left` : `Convert ${processable.length} ${processable.length === 1 ? 'file' : 'files'}`}
           </button>
 
@@ -272,6 +272,7 @@ export function BatchTool() {
             label="Download ZIP"
             mime="application/zip"
             disabled={busy || zip === null}
+            variant="secondary"
           />
           {zipError ? <ErrorNote title="Nothing to download" message={zipError} /> : null}
           <p className="note">

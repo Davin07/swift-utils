@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import DocxTextTool from '../../components/tools/word/DocxTextTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('docx-to-text');
+if (!tool) throw new Error('Missing tool data: docx-to-text');
+---
+
+<Base
+  title="Convert DOCX to plain text | SwiftUtils"
+  description="Extract reading-order text from a Word document, with table cells kept on one tab-separated line."
+  path="/word/docx-to-text"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="DOCX to plain text"
+    description="Take the text in reading order with no markup. Table cells stay together on one tab-separated line."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/word/"
+    backLabel="Word tools"
+  >
+    <DocxTextTool client:visible target="text" />
+  </ToolShell>
+</Base>

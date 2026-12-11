@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import DocxTextTool from '../../components/tools/word/DocxTextTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('docx-to-markdown');
+if (!tool) throw new Error('Missing tool data: docx-to-markdown');
+---
+
+<Base
+  title="Convert DOCX to Markdown | SwiftUtils"
+  description="Turn a Word document into predictable Markdown with headings, lists, links and tables, all in the tab."
+  path="/word/docx-to-markdown"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="DOCX to Markdown"
+    description="Headings, paragraphs, lists, links and tables become Markdown. Images, columns and tracked changes are dropped, and the page says so first."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/word/"
+    backLabel="Word tools"
+  >
+    <DocxTextTool client:visible target="markdown" />
+  </ToolShell>
+</Base>

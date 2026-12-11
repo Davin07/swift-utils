@@ -1,6 +1,8 @@
 import { test, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { appendExif } from '../fixtures/exif';
+import { makePdf } from '../fixtures/pdf';
+import { makeDocx } from '../fixtures/docx';
 
 const SHOTS = 'build/shots';
 
@@ -117,6 +119,29 @@ test.describe('screenshots', () => {
         });
         await settle(page);
         await page.screenshot({ path: `${SHOTS}/batch-${suffix}.png`, fullPage: true });
+
+        await page.goto('/pdf/merge');
+        await page.locator('.dropzone input[type=file]').setInputFiles([
+          { name: 'alpha.pdf', mimeType: 'application/pdf', buffer: await makePdf({ pages: 3 }) },
+          { name: 'beta.pdf', mimeType: 'application/pdf', buffer: await makePdf({ pages: 2 }) },
+        ]);
+        await page.getByRole('button', { name: /Merge 2 PDFs/ }).click();
+        await page.waitForFunction(() => {
+          const button = document.querySelector('button[aria-label^="Download PDF alpha-merged"]');
+          return button instanceof HTMLButtonElement && !button.disabled;
+        });
+        await settle(page);
+        await page.screenshot({ path: `${SHOTS}/pdf-merge-${suffix}.png`, fullPage: true });
+
+        await page.goto('/word/docx-to-markdown');
+        await page.locator('.dropzone input[type=file]').setInputFiles({
+          name: 'report.docx',
+          mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          buffer: makeDocx(),
+        });
+        await page.locator('#docx-output').waitFor({ state: 'visible' });
+        await settle(page);
+        await page.screenshot({ path: `${SHOTS}/word-markdown-${suffix}.png`, fullPage: true });
       });
     });
   }

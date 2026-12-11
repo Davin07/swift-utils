@@ -3,6 +3,7 @@ import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import { findTool, TOOLS } from '../data/tools';
 
 type Props = {
   title: string;
@@ -26,7 +27,36 @@ const site = Astro.site;
 if (!site) throw new Error('Set `site` in astro.config.mjs before building.');
 const canonical = new URL(path, site).href;
 const ogImage = new URL('/og.png', site).href;
-const section = path.startsWith('/image') || path.startsWith('/images') ? 'image' : path.startsWith('/about') ? 'about' : 'home';
+const section = path.startsWith('/image') || path.startsWith('/images')
+  ? 'image'
+  : path.startsWith('/pdf')
+    ? 'pdf'
+    : path.startsWith('/word')
+      ? 'word'
+      : path.startsWith('/about')
+        ? 'about'
+        : 'home';
+const counts = {
+  image: TOOLS.filter((tool) => tool.category === 'image').length,
+  pdf: TOOLS.filter((tool) => tool.category === 'pdf').length,
+  word: TOOLS.filter((tool) => tool.category === 'word').length,
+};
+const tool = toolId ? findTool(toolId) : undefined;
+const structuredData = tool
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: `${tool.name} — SwiftUtils`,
+      url: canonical,
+      description,
+      applicationCategory: 'UtilityApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Requires JavaScript. Runs entirely in the browser tab.',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      featureList: tool.effect,
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -53,6 +83,7 @@ const section = path.startsWith('/image') || path.startsWith('/images') ? 'image
     <meta name="theme-color" content="#f7f5ee" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
+    {structuredData ? <script type="application/ld+json" set:html={JSON.stringify(structuredData)} /> : null}
     <style is:inline>
       html,
       body {
@@ -66,7 +97,15 @@ const section = path.startsWith('/image') || path.startsWith('/images') ? 'image
       <div class="container header-inner">
         <a class="wordmark" href="/" aria-label="SwiftUtils home">Swift<span>Utils</span></a>
         <nav class="nav-links" aria-label="Main">
-          <a href="/image/" aria-current={section === 'image' ? 'page' : undefined}>Image</a>
+          <a href="/image/" aria-current={section === 'image' ? 'page' : undefined}>
+            Image <span class="nav-count">{counts.image}</span>
+          </a>
+          <a href="/pdf/" aria-current={section === 'pdf' ? 'page' : undefined}>
+            PDF <span class="nav-count">{counts.pdf}</span>
+          </a>
+          <a href="/word/" aria-current={section === 'word' ? 'page' : undefined}>
+            Word <span class="nav-count">{counts.word}</span>
+          </a>
           <a href="/about/" aria-current={section === 'about' ? 'page' : undefined}>About</a>
         </nav>
       </div>

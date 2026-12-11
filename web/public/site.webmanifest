@@ -1,7 +1,7 @@
 {
   "name": "SwiftUtils",
   "short_name": "SwiftUtils",
-  "description": "Image tools that run entirely in your browser. No upload, no account.",
+  "description": "Image, PDF and Word tools that run entirely in your browser. No upload, no account.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

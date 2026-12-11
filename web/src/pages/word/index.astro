@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hub from '../../components/Hub';
+import { WORD_TOOLS } from '../../data/tools';
+
+const title = 'Word tools: DOCX to HTML, Markdown, text, DOCX | SwiftUtils';
+const description = 'Convert Word documents to HTML, Markdown or plain text, and build a .docx from HTML or Markdown. All local.';
+---
+
+<Base title={title} description={description} path="/word/">
+  <main id="main" class="container">
+    <header class="masthead">
+      <h1>Word tools</h1>
+      <p class="masthead-lede">Four tools that read and write .docx in this tab. Layout-faithful conversion to PDF is not offered, and the pages say why.</p>
+    </header>
+    <Hub client:visible tools={WORD_TOOLS} variant="word" />
+  </main>
+</Base>

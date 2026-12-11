@@ -103,6 +103,10 @@ test('resize: percent mode downloads 600 x 400', async ({ page }) => {
 test('batch: one ZIP holds every converted file', async ({ page }) => {
   const jpeg = await makeJpeg(page, 800, 600, 0.9);
   await page.goto('/images/batch');
+  await page.waitForFunction(() => {
+    const island = document.querySelector('astro-island');
+    return island !== null && !island.hasAttribute('ssr');
+  });
   await page.locator('.dropzone input[type=file]').setInputFiles([
     { name: 'one.jpg', mimeType: 'image/jpeg', buffer: jpeg },
     { name: 'two.jpg', mimeType: 'image/jpeg', buffer: jpeg },

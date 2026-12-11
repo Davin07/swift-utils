@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import SplitPdfTool from '../../components/tools/pdf/SplitPdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-split');
+if (!tool) throw new Error('Missing tool data: pdf-split');
+---
+
+<Base
+  title="Split a PDF by range, count or selected pages | SwiftUtils"
+  description="Split a PDF into page ranges, every N pages, or a hand-picked set. One PDF or a ZIP, built in the tab."
+  path="/pdf/split"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Split a PDF"
+    description="Take page ranges, every N pages, or a selected set. One result downloads as a PDF; several arrive as a ZIP."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <SplitPdfTool client:visible />
+  </ToolShell>
+</Base>

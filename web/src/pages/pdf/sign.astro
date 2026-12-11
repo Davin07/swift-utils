@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import SignPdfTool from '../../components/tools/pdf/SignPdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-sign');
+if (!tool) throw new Error('Missing tool data: pdf-sign');
+---
+
+<Base
+  title="Sign a PDF with a drawn or typed signature | SwiftUtils"
+  description="Draw or type a signature, place it on a page, and flatten it into a new PDF. A drawn signature, not a certificate."
+  path="/pdf/sign"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Sign a PDF"
+    description="Draw a signature or type a name, place it on a page, and flatten it into a new document. This is not a cryptographic signature."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <SignPdfTool client:visible />
+  </ToolShell>
+</Base>

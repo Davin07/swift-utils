@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import MergePdfTool from '../../components/tools/pdf/MergePdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-merge');
+if (!tool) throw new Error('Missing tool data: pdf-merge');
+---
+
+<Base
+  title="Merge PDFs in your browser | SwiftUtils"
+  description="Add several PDFs, set the order, check the running page count, and download one merged document. No upload."
+  path="/pdf/merge"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Merge PDFs"
+    description="Add PDFs, set the order, and check the total page count before you merge. Everything happens in this tab."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <MergePdfTool client:visible />
+  </ToolShell>
+</Base>

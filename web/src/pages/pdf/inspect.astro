@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import InspectPdfTool from '../../components/tools/pdf/InspectPdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-inspect');
+if (!tool) throw new Error('Missing tool data: pdf-inspect');
+---
+
+<Base
+  title="Inspect or strip PDF metadata | SwiftUtils"
+  description="Read title, author, producer and dates, then download a clean copy without the original metadata fields."
+  path="/pdf/inspect"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Inspect or strip PDF metadata"
+    description="Read the document information dictionary, then write a clean copy with none of the original title, author or dates."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <InspectPdfTool client:visible />
+  </ToolShell>
+</Base>

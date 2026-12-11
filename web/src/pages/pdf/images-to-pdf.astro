@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import ImagesToPdfTool from '../../components/tools/pdf/ImagesToPdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-images');
+if (!tool) throw new Error('Missing tool data: pdf-images');
+---
+
+<Base
+  title="Turn JPG, PNG or WebP images into a PDF | SwiftUtils"
+  description="One image per page on A4, Letter or a fit-to-image page, with orientation and margin set in the tab."
+  path="/pdf/images-to-pdf"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Images to PDF"
+    description="One JPEG, PNG or WebP per page. Choose A4, Letter or the image’s own size, then set orientation and margin."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <ImagesToPdfTool client:visible />
+  </ToolShell>
+</Base>

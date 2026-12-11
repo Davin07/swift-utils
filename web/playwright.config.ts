@@ -4,6 +4,9 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,
   fullyParallel: false,
+  // One worker keeps the screenshot pass and the PDF worker from competing for
+  // CPU, which made the first PDF load exceed its wait under load.
+  workers: 1,
   reporter: [['list']],
   use: {
     baseURL: 'http://127.0.0.1:4321',
