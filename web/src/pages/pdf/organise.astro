@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import OrganisePdfTool from '../../components/tools/pdf/OrganisePdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-organise');
+if (!tool) throw new Error('Missing tool data: pdf-organise');
+---
+
+<Base
+  title="Rotate, delete and reorder PDF pages | SwiftUtils"
+  description="See every page as a thumbnail, rotate it, move it or delete it, then build a fresh PDF in the tab."
+  path="/pdf/organise"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Organise PDF pages"
+    description="Every page appears as a thumbnail. Rotate, delete and reorder, then build a new PDF from the result."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <OrganisePdfTool client:visible />
+  </ToolShell>
+</Base>

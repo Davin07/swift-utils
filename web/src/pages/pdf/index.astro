@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hub from '../../components/Hub';
+import { PDF_TOOLS } from '../../data/tools';
+
+const title = 'PDF tools: merge, split, compress, sign | SwiftUtils';
+const description = 'Every PDF tool in one list: merge, split, compress, organise, images to PDF, PDF to image, watermark, sign and metadata. All local.';
+---
+
+<Base title={title} description={description} path="/pdf/">
+  <main id="main" class="container">
+    <header class="masthead">
+      <h1>PDF tools</h1>
+      <p class="masthead-lede">Nine tools for the documents you already have. Each loads when it reaches the viewport.</p>
+    </header>
+    <Hub client:visible tools={PDF_TOOLS} variant="pdf" />
+  </main>
+</Base>

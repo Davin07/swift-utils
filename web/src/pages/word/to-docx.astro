@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import ToDocxTool from '../../components/tools/word/ToDocxTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('to-docx');
+if (!tool) throw new Error('Missing tool data: to-docx');
+---
+
+<Base
+  title="Convert HTML or Markdown to DOCX | SwiftUtils"
+  description="Paste HTML or Markdown and download a real .docx with headings, lists, links and tables. Built in the tab."
+  path="/word/to-docx"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="HTML or Markdown to DOCX"
+    description="Paste HTML or Markdown and take a .docx with native headings, lists, links and tables. CSS and images are dropped, and the page says so."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/word/"
+    backLabel="Word tools"
+  >
+    <ToDocxTool client:visible />
+  </ToolShell>
+</Base>

@@ -1,5 +1,5 @@
 const VERSION = 'swiftutils-v1';
-const SHELL = ['/', '/image/', '/about/', '/site.webmanifest'];
+const SHELL = ['/', '/image/', '/pdf/', '/word/', '/about/', '/site.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

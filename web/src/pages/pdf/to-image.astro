@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import PdfToImageTool from '../../components/tools/pdf/PdfToImageTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-to-image');
+if (!tool) throw new Error('Missing tool data: pdf-to-image');
+---
+
+<Base
+  title="Convert PDF pages to PNG or JPG | SwiftUtils"
+  description="Render a page range at 72 to 300 DPI, download one image or a ZIP of the set. No upload."
+  path="/pdf/to-image"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="PDF to PNG or JPG"
+    description="Render the pages you choose at screen or print resolution. One page downloads as an image; several arrive as a ZIP."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <PdfToImageTool client:visible />
+  </ToolShell>
+</Base>

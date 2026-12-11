@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import CompressPdfTool from '../../components/tools/pdf/CompressPdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-compress');
+if (!tool) throw new Error('Missing tool data: pdf-compress');
+---
+
+<Base
+  title="Compress a PDF in the browser | SwiftUtils"
+  description="Re-serialise a PDF with object streams and drop unused objects. The honest limit is stated before you start."
+  path="/pdf/compress"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Compress a PDF"
+    description="Re-serialise the document, drop objects nothing references, and compare the result with the source. Some PDFs cannot shrink; the page says so."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <CompressPdfTool client:visible />
+  </ToolShell>
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import DocxTextTool from '../../components/tools/word/DocxTextTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('docx-to-html');
+if (!tool) throw new Error('Missing tool data: docx-to-html');
+---
+
+<Base
+  title="Convert DOCX to HTML in the browser | SwiftUtils"
+  description="Turn a Word document into semantic HTML with headings, paragraphs, lists, links and tables. No upload."
+  path="/word/docx-to-html"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="DOCX to HTML"
+    description="Read headings, paragraphs, lists, links and tables from a .docx and download semantic HTML. The mapping is stated before you convert."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/word/"
+    backLabel="Word tools"
+  >
+    <DocxTextTool client:visible target="html" />
+  </ToolShell>
+</Base>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import WatermarkPdfTool from '../../components/tools/pdf/WatermarkPdfTool';
+import { findTool } from '../../data/tools';
+
+const tool = findTool('pdf-watermark');
+if (!tool) throw new Error('Missing tool data: pdf-watermark');
+---
+
+<Base
+  title="Add a text watermark to a PDF | SwiftUtils"
+  description="Set the text, opacity, rotation, position and page range, and flatten the watermark into a new PDF."
+  path="/pdf/watermark"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="Watermark a PDF"
+    description="Text, opacity, rotation and position, applied to every page or a range. The watermark becomes part of a new PDF."
+    effect={tool.effect}
+    accepted={tool.accepted}
+    toolId={tool.id}
+    backHref="/pdf/"
+    backLabel="PDF tools"
+  >
+    <WatermarkPdfTool client:visible />
+  </ToolShell>
+</Base>

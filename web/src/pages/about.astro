@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const title = 'About SwiftUtils: local image work, no upload';
+const title = 'About SwiftUtils: local image, PDF and Word work, no upload';
 const description =
   'How SwiftUtils keeps every file in the browser tab: no upload, no account, no analytics, no external fonts, and a service worker for repeat visits.';
 ---
@@ -22,7 +22,14 @@ const description =
     <ul class="fact-list">
       <li>HEIC and HEIF photos need a platform codec. The tools name the limitation instead of failing silently.</li>
       <li>RAW camera files are not decoded. Export to JPEG or PNG first.</li>
-      <li>PDF and Word tools are planned for later waves and are not built yet.</li>
+      <li>
+        PDF to Word and layout-faithful Word to PDF need a full office layout engine such as LibreOffice. They are not
+        built and are not offered. DOCX to HTML, Markdown and text, and HTML or Markdown to DOCX, are built.
+      </li>
+      <li>
+        A PDF is compressed by re-serialising it and dropping unused objects. Embedded photos and fonts are not
+        re-encoded, so an already optimised file may not shrink.
+      </li>
     </ul>
 
     <h2>What happens to a JPEG</h2>
@@ -47,9 +54,10 @@ const description =
 
     <h2>Formats in this release</h2>
     <ul class="fact-list">
-      <li>Read and write: JPEG, PNG, WebP, AVIF.</li>
-      <li>Read on the first frame: GIF and BMP.</li>
-      <li>Not supported: HEIC, HEIF and RAW.</li>
+      <li>Images: read and write JPEG, PNG, WebP and AVIF; GIF and BMP on the first frame.</li>
+      <li>PDF: read and write PDF 1.x with pdf-lib; render pages with pdf.js.</li>
+      <li>Word: read and write the .docx package (Office Open XML). Legacy .doc is refused with a reason.</li>
+      <li>Not supported: HEIC, HEIF and RAW images; encrypted PDFs; .doc files.</li>
     </ul>
   </main>
 </Base>

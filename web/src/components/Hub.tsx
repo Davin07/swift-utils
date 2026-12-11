@@ -23,7 +23,8 @@ function writeList(key: string, list: string[]): void {
 
 type HubProps = {
   tools: ToolEntry[];
-  variant: 'hub' | 'image';
+  /** `hub` shows every category; a category name shows only that shelf. */
+  variant: 'hub' | ToolCategory;
 };
 
 const ORDER: ToolCategory[] = ['image', 'pdf', 'word'];
@@ -56,7 +57,7 @@ export function Hub({ tools, variant }: HubProps) {
     normalized.length === 0 ||
     `${tool.name} ${tool.blurb} ${tool.href}`.toLowerCase().includes(normalized);
 
-  const categories = variant === 'hub' ? ORDER : (['image'] as ToolCategory[]);
+  const categories: ToolCategory[] = variant === 'hub' ? ORDER : [variant];
   const visibleTools = tools.filter(matches);
   const favoriteTools = tools.filter((tool) => favorites.includes(tool.id));
   const recentTools = recent
@@ -136,28 +137,7 @@ export function Hub({ tools, variant }: HubProps) {
       <div className="ledger">
         {categories.map((category) => {
           const categoryTools = tools.filter((tool) => tool.category === category);
-          if (categoryTools.length === 0) {
-            if (normalized.length > 0) return null;
-            return (
-              <section key={category} aria-labelledby={`ledger-${category}`}>
-                <div className="ledger-category">
-                  <h2 id={`ledger-${category}`}>{CATEGORY_LABEL[category]}</h2>
-                  <span className="ledger-soon">later wave</span>
-                </div>
-                <div className="ledger-row">
-                  <span className="ledger-index" aria-hidden="true" />
-                  <div className="ledger-body">
-                    <p className="ledger-blurb">
-                      {category === 'pdf'
-                        ? 'Compress, merge, split and reorder PDFs.'
-                        : 'Convert, clean and extract Word documents.'}
-                    </p>
-                  </div>
-                  <span className="ledger-soon">Not built yet</span>
-                </div>
-              </section>
-            );
-          }
+          if (categoryTools.length === 0) return null;
 
           const countLabel = `${categoryTools.length} ${categoryTools.length === 1 ? 'tool' : 'tools'}`;
 
