@@ -204,6 +204,7 @@ export function SplitPdfTool() {
             label={result?.zip ? 'Download ZIP' : 'Download PDF'}
             mime={result?.zip ? 'application/zip' : 'application/pdf'}
             disabled={busy || download === null}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The split did not run" message={error} /> : null}
           <p className="note">

@@ -188,6 +188,7 @@ export function PdfToImageTool() {
             label={result?.zip ? 'Download ZIP' : 'Download image'}
             mime={result?.zip ? 'application/zip' : format === 'png' ? 'image/png' : 'image/jpeg'}
             disabled={busy || download === null}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The pages were not rendered" message={error} /> : null}
           {progress ? (

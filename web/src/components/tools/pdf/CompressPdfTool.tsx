@@ -59,6 +59,7 @@ export function CompressPdfTool() {
             label="Download PDF"
             mime="application/pdf"
             disabled={busy}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The compression failed" message={error} /> : null}
           <p className="note">

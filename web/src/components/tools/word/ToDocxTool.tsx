@@ -155,6 +155,7 @@ export function ToDocxTool() {
             label="Download DOCX"
             mime={DOCX_MIME}
             disabled={busy}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The document was not built" message={error} /> : null}
           <p className="note">

@@ -235,6 +235,7 @@ export function WatermarkPdfTool() {
             label="Download PDF"
             mime="application/pdf"
             disabled={busy}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The watermark was not added" message={error} /> : null}
           <p className="note">

@@ -138,6 +138,7 @@ export function MergePdfTool() {
             label="Download PDF"
             mime="application/pdf"
             disabled={busy}
+            variant="secondary"
           />
           {error ? <ErrorNote title="Some files were not added" message={error} /> : null}
         </>

@@ -358,6 +358,7 @@ export function SignPdfTool() {
             label="Download PDF"
             mime="application/pdf"
             disabled={busy}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The signature was not placed" message={error} /> : null}
           <p className="note">

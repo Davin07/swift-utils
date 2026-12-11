@@ -58,7 +58,13 @@ test('merge: five pages from two PDFs, parseable by pdf-lib', async ({ page }) =
 
   await expect(page.locator('.batch-row')).toHaveCount(2);
   await expect(page.locator('.totals')).toContainText('5');
-  await page.getByRole('button', { name: /Merge 2 PDFs/ }).click();
+  const action = page.getByRole('button', { name: /Merge 2 PDFs/ });
+  const pending = page.locator('button[aria-label^="Download PDF"]');
+  await expect(action).toHaveClass(/btn-primary/);
+  await expect(pending).toHaveClass(/btn-secondary/);
+  await expect(pending).toBeDisabled();
+  await action.click();
+  await expect(page.locator('button[aria-label^="Download PDF alpha-merged"]')).toBeEnabled();
 
   const output = await downloadByButton(page, /alpha-merged\.pdf/);
   const document = await PDFDocument.load(output);
@@ -315,7 +321,13 @@ test('HTML to DOCX: the package carries the expected runs', async ({ page }) => 
   await page.goto('/word/to-docx');
   await hydrated(page);
   await page.locator('#to-docx-source').fill('<h1>Notes</h1><p>Plain <strong>bold</strong> text.</p><ul><li>One</li></ul>');
-  await page.getByRole('button', { name: 'Build .docx' }).click();
+  const build = page.getByRole('button', { name: 'Build .docx' });
+  const pending = page.locator('button[aria-label^="Download DOCX"]');
+  await expect(build).toHaveClass(/btn-primary/);
+  await expect(pending).toHaveClass(/btn-secondary/);
+  await expect(pending).toBeDisabled();
+  await build.click();
+  await expect(page.locator('button[aria-label^="Download DOCX document"]')).toBeEnabled();
 
   const output = await downloadByButton(page, /document\.docx/);
   const files = unzipSync(output);

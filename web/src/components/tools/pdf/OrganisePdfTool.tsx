@@ -134,6 +134,7 @@ export function OrganisePdfTool() {
             label="Download PDF"
             mime="application/pdf"
             disabled={busy}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The PDF was not built" message={error} /> : null}
           {thumbStatus ? (

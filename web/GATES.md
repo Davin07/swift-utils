@@ -270,6 +270,17 @@ the thumbnail rotation (covered by that rule).
 EVIDENCE: screenshots `pdf-merge-390.png` and `word-markdown-390.png` show the one-column layout, the wrapped action
 buttons, the file list and the full-width output. No horizontal scroll at 390 (viewport-clip guard in `Base.astro`).
 
+CHECK: one primary button per tool. The action that produces output is primary; its download is secondary and stays
+disabled until that output exists. Tools that process on drop have no action button, so their download is the only
+primary.
+
+EXPECT: `/pdf/*` and `/word/to-docx` show a filled action, an outlined download and no enabled download before the
+first result; `/word/docx-to-*` and the single-image tools show only the outlined or filled download after output.
+`/images/batch` follows the explicit-action shape too.
+
+EVIDENCE: `merge` asserts `Merge 2 PDFs` has `btn-primary`, `Download PDF` has `btn-secondary` and is disabled, then
+enabled after the merge. `HTML to DOCX` asserts the same for `Build .docx` and `Download DOCX`.
+
 ## G10 Screenshots
 
 CHECK: `npx playwright test e2e/screenshots.spec.ts`.
@@ -298,8 +309,8 @@ EVIDENCE:
 
 ```
 npx playwright test --reporter=list
-28 passed (38.4s)
-1080p JPEG re-encode: 160 ms
+28 passed (32.5s)
+1080p JPEG re-encode: 164 ms
 ```
 
 ## G12 Dependencies
@@ -324,7 +335,7 @@ CHECK: branch `feat/pdf-word-tools` pushed; PR against `master`, not merged, not
 EXPECT: PR URL, head commit, green checks.
 
 EVIDENCE: https://github.com/Davin07/swift-utils/pull/2 · base `master` (`3385f58`) ·
-OPEN / MERGEABLE / CLEAN · three commits (`003112a`, `095c2b9`, `23ae347`) · no deploy, no merge.
+OPEN / MERGEABLE / CLEAN · no deploy, no merge.
 
 ## Known limitations, stated in the UI
 

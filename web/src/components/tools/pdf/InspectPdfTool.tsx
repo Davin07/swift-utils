@@ -121,6 +121,7 @@ export function InspectPdfTool() {
             label="Download clean PDF"
             mime="application/pdf"
             disabled={busy}
+            variant="secondary"
           />
           {error ? <ErrorNote title="The metadata could not be read" message={error} /> : null}
           <p className="note">

@@ -6,13 +6,21 @@ type DownloadButtonProps = {
   label?: string;
   disabled?: boolean;
   mime?: string;
+  variant?: 'primary' | 'secondary';
 };
 
-export function DownloadButton({ blob, filename, label = 'Download', disabled = false, mime }: DownloadButtonProps) {
+export function DownloadButton({
+  blob,
+  filename,
+  label = 'Download',
+  disabled = false,
+  mime,
+  variant = 'primary',
+}: DownloadButtonProps) {
   return (
     <button
       type="button"
-      className="btn btn-primary"
+      className={`btn btn-${variant}`}
       disabled={disabled || blob === null}
       aria-label={`${label} ${filename}`}
       onClick={() => {
