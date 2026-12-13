@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: pdf-compress');
     title="Compress a PDF"
     description="Re-serialise the document, drop objects nothing references, and compare the result with the source. Some PDFs cannot shrink; the page says so."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
     backHref="/pdf/"
     backLabel="PDF tools"

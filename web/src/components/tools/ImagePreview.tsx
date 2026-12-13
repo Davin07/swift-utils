@@ -23,5 +23,11 @@ export function ImagePreview({ bitmap, label, maxEdge = 1200 }: ImagePreviewProp
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   }, [bitmap, maxEdge]);
 
-  return <canvas ref={canvasRef} className="preview-canvas" role="img" aria-label={label} />;
+  // Reserve the final box on first paint; the canvas default 300x150 otherwise
+  // flashes before the effect sizes it.
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+
+  return <canvas ref={canvasRef} width={width} height={height} className="preview-canvas" role="img" aria-label={label} />;
 }

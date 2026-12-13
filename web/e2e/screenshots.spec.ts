@@ -29,6 +29,13 @@ async function makeJpeg(page: Page, width: number, height: number, quality: numb
   return Buffer.from(base64, 'base64');
 }
 
+async function hydrate(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const island = document.querySelector('astro-island');
+    return island !== null && !island.hasAttribute('ssr');
+  });
+}
+
 async function settle(page: Page): Promise<void> {
   // Hide the scrollbar so the PNG is exactly the viewport width.
   await page.addStyleTag({
@@ -53,7 +60,7 @@ test.describe('screenshots', () => {
       test(`capture ${viewport.suffix}`, async ({ page }) => {
         const suffix = viewport.suffix;
 
-        await page.goto('/');
+        await page.goto('/tools/');
         await settle(page);
         await page.screenshot({ path: `${SHOTS}/hub-${suffix}.png`, fullPage: true });
 
@@ -64,6 +71,7 @@ test.describe('screenshots', () => {
         const jpeg = await makeJpeg(page, 1200, 800, 0.9);
 
         await page.goto('/image/compress');
+        await hydrate(page);
         await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'sample.jpg', mimeType: 'image/jpeg', buffer: jpeg });
         await page.locator('#compress-quality').fill('60');
         await page.getByRole('button', { name: /Download sample-compressed\.jpg/ }).waitFor({ state: 'visible' });
@@ -75,6 +83,7 @@ test.describe('screenshots', () => {
         await page.screenshot({ path: `${SHOTS}/compress-${suffix}.png`, fullPage: true });
 
         await page.goto('/image/resize');
+        await hydrate(page);
         await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'sample.jpg', mimeType: 'image/jpeg', buffer: jpeg });
         await page.getByRole('button', { name: 'Percent' }).click();
         const resizeSlider = page.locator('#resize-percent');
@@ -90,6 +99,7 @@ test.describe('screenshots', () => {
         await page.screenshot({ path: `${SHOTS}/resize-${suffix}.png`, fullPage: true });
 
         await page.goto('/image/crop');
+        await hydrate(page);
         await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'sample.jpg', mimeType: 'image/jpeg', buffer: jpeg });
         await page.locator('#crop-ratio').selectOption('1:1');
         await page.waitForFunction(() => {
@@ -101,12 +111,14 @@ test.describe('screenshots', () => {
 
         const withExif = appendExif(jpeg);
         await page.goto('/image/metadata');
+        await hydrate(page);
         await page.locator('.dropzone input[type=file]').setInputFiles({ name: 'sample.jpg', mimeType: 'image/jpeg', buffer: withExif });
         await page.getByText('Location data found').waitFor({ state: 'visible' });
         await settle(page);
         await page.screenshot({ path: `${SHOTS}/metadata-${suffix}.png`, fullPage: true });
 
         await page.goto('/images/batch');
+        await hydrate(page);
         await page.locator('.dropzone input[type=file]').setInputFiles([
           { name: 'sample-01.jpg', mimeType: 'image/jpeg', buffer: jpeg },
           { name: 'sample-02.jpg', mimeType: 'image/jpeg', buffer: jpeg },
@@ -121,6 +133,7 @@ test.describe('screenshots', () => {
         await page.screenshot({ path: `${SHOTS}/batch-${suffix}.png`, fullPage: true });
 
         await page.goto('/pdf/merge');
+        await hydrate(page);
         await page.locator('.dropzone input[type=file]').setInputFiles([
           { name: 'alpha.pdf', mimeType: 'application/pdf', buffer: await makePdf({ pages: 3 }) },
           { name: 'beta.pdf', mimeType: 'application/pdf', buffer: await makePdf({ pages: 2 }) },
@@ -134,6 +147,7 @@ test.describe('screenshots', () => {
         await page.screenshot({ path: `${SHOTS}/pdf-merge-${suffix}.png`, fullPage: true });
 
         await page.goto('/word/docx-to-markdown');
+        await hydrate(page);
         await page.locator('.dropzone input[type=file]').setInputFiles({
           name: 'report.docx',
           mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',

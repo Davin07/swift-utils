@@ -1,2 +1,5 @@
 test-results/
 playwright-report/
+
+# cook run artifacts (stills, clips, ledger) - local audit trail only
+cook/

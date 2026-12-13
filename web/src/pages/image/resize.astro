@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: resize');
     title="Resize an image"
     description="Set a width and height in pixels or scale by percent. The aspect ratio lock keeps the image from stretching."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
   >
     <ResizeTool client:visible />

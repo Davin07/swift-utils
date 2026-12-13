@@ -1,19 +1,237 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hub from '../components/Hub';
-import { TOOLS } from '../data/tools';
+import { TOOLS, toolsFor } from '../data/tools';
 
 const title = 'SwiftUtils: image, PDF and Word tools that run in your browser';
 const description =
-  'Compress, convert and clean images, merge and split PDFs, and read or write Word documents in the tab. No upload, no account, no server calls.';
+  'Compress images, merge PDFs and convert Word documents in the tab. No upload, no account, no server in between.';
+
+const categories = [
+  { name: 'Image', href: '/image/', count: toolsFor('image').length, blurb: 'Compress, convert, resize, crop, rotate, strip metadata, batch', catVar: '--color-cat-image', img: '/images/photo-crop.jpg', alt: 'A photograph of a blue alpine lake reflecting green mountains by Christopher Politano' },
+  { name: 'PDF', href: '/pdf/', count: toolsFor('pdf').length, blurb: 'Merge, split, compress, organise, sign, watermark, inspect', catVar: '--color-cat-pdf', img: '/images/spec-pdf.jpg', alt: 'Two PDF pages with text lines' },
+  { name: 'Word', href: '/word/', count: toolsFor('word').length, blurb: 'DOCX to HTML, Markdown and text, and HTML or Markdown back to DOCX', catVar: '--color-cat-word', img: '/images/spec-word.jpg', alt: 'Two Word document pages with text lines' },
+];
+
 ---
 
 <Base title={title} description={description} path="/">
-  <main id="main" class="container">
-    <header class="masthead">
-      <h1>Tools that never leave the tab</h1>
-      <p class="masthead-lede">Twenty-one tools for images, PDFs and Word documents. No upload, no account.</p>
-    </header>
-    <Hub client:visible tools={TOOLS} variant="hub" />
+  <main id="main">
+    <section class="landing-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="hero-line">Files in.</span>
+              <span class="hero-line">Files out.</span>
+              <span class="hero-line muted-line">Nothing <span class="accent-word">uploaded.</span></span>
+            </h1>
+            <p class="hero-lede">
+              Compress images, merge PDFs and convert Word documents in the page you already have open.
+            </p>
+            <p class="hero-actions">
+              <a class="hero-cta" href="/image/compress">Compress an image</a>
+              <a class="hero-cta-secondary" href="/tools/">All {TOOLS.length} tools</a>
+            </p>
+            <dl class="hero-ledger">
+              <div>
+                <dt>Account</dt>
+                <dd>Not needed</dd>
+              </div>
+              <div>
+                <dt>Upload queue</dt>
+                <dd>None</dd>
+              </div>
+              <div>
+                <dt>Works offline</dt>
+                <dd>After first load</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="demo-stage">
+            <div class="demo-frame" id="demo-frame">
+              <div class="demo-layer" aria-hidden="true">
+                <img src="/images/photo-original.jpg" alt="" width="1600" height="1200" fetchpriority="high" />
+              </div>
+              <div class="demo-layer is-compressed" aria-hidden="true">
+                <img src="/images/photo-compressed.jpg" alt="" width="1600" height="1200" />
+              </div>
+              <div class="demo-divider" aria-hidden="true"></div>
+              <span class="demo-tag is-left">Original</span>
+              <span class="demo-tag is-right">Compressed</span>
+              <input class="demo-range" id="demo-range" type="range" min="0" max="100" value="55" step="1" aria-describedby="demo-receipt" />
+            </div>
+            <label class="sr-only" for="demo-range">Preview how much room compression saves</label>
+            <p class="demo-hint-caption" id="demo-hint">Drag the handle to compare</p>
+            <div class="demo-receipt" id="demo-receipt">
+              <p class="demo-receipt-line mono">
+                <span>Source <strong>385 kB</strong></span>
+                <span>Result <strong id="demo-result">319 kB</strong></span>
+                <span>Saved <strong id="demo-saved">17%</strong></span>
+              </p>
+              <div class="demo-bar" aria-hidden="true"><span class="demo-bar-fill" id="demo-bar-fill" style="width: 17%"></span></div>
+              <p class="demo-note"><strong id="demo-bar-label">17% smaller</strong> · at quality 80 · sample demo, not your file.</p>
+            </div>
+            <div class="proof-crops">
+              <figure>
+                <img src="/images/proof-original.jpg" alt="100% crop of the original photograph: cliff, trees and rock" width="700" height="511" loading="lazy" />
+                  <figcaption>Original</figcaption>
+              </figure>
+              <figure>
+                <img src="/images/proof-compressed.jpg" alt="The same 100% crop after heavy compression, visibly softer" width="700" height="511" loading="lazy" />
+                  <figcaption>Compressed</figcaption>
+              </figure>
+            </div>
+            <p class="proof-crops-note">Both crops at 100%, from the quality-80 encode.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cat-rows">
+      <div class="container">
+        <h2 class="sr-only">Tool categories</h2>
+        {
+          categories.map((category) => (
+            <a class="cat-row" href={category.href} style={`--cat: var(${category.catVar})`}>
+              <img class="cat-thumb" src={category.img} alt={category.alt} width="800" height="600" loading="lazy" />
+              <span class="cat-row-title">
+                <span class="cat-row-name">{category.name}</span>
+                <span class="cat-row-count">{category.count} tools</span>
+                <span class="cat-row-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="cat-row-blurb">{category.blurb}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="steps-band">
+      <div class="container">
+        <h2>Three steps, all inside the tab</h2>
+        <div class="steps-grid">
+          <div>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10M8 9l4 4 4-4M4 17h16v4H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <h3>Drop the file in</h3>
+            <p>Your browser reads the file locally. Nothing is packaged up and sent anywhere.</p>
+            <img class="step-thumb" src="/images/photo-crop.jpg" alt="" width="800" height="600" loading="lazy" />
+          </div>
+          <div>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /><circle cx="15" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2.4" /><circle cx="9" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>
+            <h3>Work in the tab</h3>
+            <p>Decoding, resizing, merging and converting happen on your device, in the page you already have open.</p>
+            <img class="step-thumb" src="/images/spec-pdf.jpg" alt="" width="800" height="600" loading="lazy" />
+          </div>
+          <div>
+            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 13V4M8 8l4-4 4 4M4 13h16v7H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <h3>Take the result</h3>
+            <p>You see the new size beside the original before you download. The original stays where it was.</p>
+            <img class="step-thumb" src="/images/photo-compressed.jpg" alt="" width="800" height="600" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-band">
+      <div class="container">
+        <div class="privacy-grid">
+          <div>
+            <h2>The file never leaves the tab.</h2>
+            <p>
+              No upload queue, no account, no analytics watching what you opened. Close the tab and the work is gone,
+              because it only ever existed here. <a href="/about/">How it works</a>
+            </p>
+          </div>
+          <div class="privacy-card" aria-label="Local processing receipt">
+            <p class="privacy-card-head">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              This tab <span>local only</span>
+            </p>
+            <p class="privacy-card-row"><span>photo.jpg</span><strong>385 kB</strong></p>
+            <p class="privacy-card-row"><span>photo-compressed.jpg</span><strong>258 kB</strong></p>
+            <p class="privacy-card-row"><span>Uploaded</span><strong>0 bytes</strong></p>
+            <p class="privacy-card-row"><span>Server calls</span><strong>None</strong></p>
+            <p class="privacy-card-row"><span>Account</span><strong>Not needed</strong></p>
+          </div>
+        </div>
+        <ul class="privacy-stats">
+          <li><strong>21</strong> tools, one tab</li>
+          <li><strong>0</strong> uploads</li>
+          <li><strong>0</strong> accounts</li>
+        </ul>
+      </div>
+    </section>
   </main>
+
+  <script>
+    const range = document.getElementById('demo-range');
+    const frame = document.getElementById('demo-frame');
+    if (range instanceof HTMLInputElement && frame instanceof HTMLElement) {
+      let pos = Number(range.value);
+      let vel = 0;
+      let raf = 0;
+      // The wipe only reveals the same encode; the receipt is the real q80 size
+      // of the sample (319274 bytes), so it must not move with the handle.
+      const apply = (value: number) => {
+        frame.style.setProperty('--split', `${value}%`);
+      };
+      const step = () => {
+        const target = Number(range.value);
+        vel += (target - pos) * 0.4;
+        vel *= 0.6;
+        pos = Math.min(100, Math.max(0, pos + vel));
+        apply(pos);
+        if (Math.abs(target - pos) > 0.05 || Math.abs(vel) > 0.05) {
+          raf = requestAnimationFrame(step);
+        } else {
+          pos = target;
+          apply(pos);
+        }
+      };
+      // Own the drag so the grab offset survives: the native range snaps the
+      // value to the pointer on pointerdown, which reads as a 5-6px jump.
+      let grabbing: { value: number; x: number; width: number } | null = null;
+      range.addEventListener('pointerdown', (event: PointerEvent) => {
+        event.preventDefault();
+        const rect = range.getBoundingClientRect();
+        grabbing = { value: Number(range.value), x: event.clientX, width: rect.width || 1 };
+        cancelAnimationFrame(raf);
+        vel = 0;
+        pos = grabbing.value;
+        apply(pos);
+        range.setPointerCapture?.(event.pointerId);
+      });
+      range.addEventListener('pointermove', (event: PointerEvent) => {
+        if (!grabbing) return;
+        const delta = ((event.clientX - grabbing.x) / grabbing.width) * 100;
+        const next = Math.min(100, Math.max(0, grabbing.value + delta));
+        range.value = String(Math.round(next));
+        pos = next;
+        apply(pos);
+      });
+      const endDrag = (event: Event) => {
+        if (!grabbing) return;
+        grabbing = null;
+        vel = 0;
+        cancelAnimationFrame(raf);
+        apply(pos);
+        if (event instanceof PointerEvent) range.releasePointerCapture?.(event.pointerId);
+      };
+      range.addEventListener('pointerup', endDrag);
+      range.addEventListener('pointercancel', endDrag);
+      range.addEventListener('input', () => {
+        if (grabbing) return;
+        cancelAnimationFrame(raf);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          pos = Number(range.value);
+          vel = 0;
+          apply(pos);
+          return;
+        }
+        raf = requestAnimationFrame(step);
+      });
+      apply(pos);
+    }
+  </script>
 </Base>

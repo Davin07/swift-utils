@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: convert');
     title="Convert an image"
     description="Write the same pixels as PNG, JPEG, WebP or AVIF. The transparency rule for the chosen target sits under the control."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
   >
     <ConvertTool client:visible />

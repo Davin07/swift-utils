@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: compress');
     title="Compress an image"
     description="Drop an image, pick a format and quality, and compare the result size with the original before you download."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
   >
     <CompressTool client:visible />

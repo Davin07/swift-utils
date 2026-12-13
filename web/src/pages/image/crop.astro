@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: crop');
     title="Crop an image"
     description="Drag a free crop box or snap to 1:1, 4:5, 16:9 or 9:16. The box is keyboard operable."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
   >
     <CropTool client:visible />

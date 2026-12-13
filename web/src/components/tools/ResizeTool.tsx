@@ -91,6 +91,7 @@ export function ResizeTool() {
 
   return (
     <Workbench
+      loaded={state.kind === 'ready'}
       stageLabel="Resize preview"
       controls={
         <>

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('the hub lists PDF and Word as built, with no later-wave rows', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/tools/');
   await page.waitForFunction(() => {
     const island = document.querySelector('astro-island');
     return island !== null && !island.hasAttribute('ssr');
@@ -16,7 +16,7 @@ test('the hub lists PDF and Word as built, with no later-wave rows', async ({ pa
 });
 
 test('search, favorites and recent work from localStorage', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/tools/');
   await page.waitForFunction(() => {
     const island = document.querySelector('astro-island');
     return island !== null && !island.hasAttribute('ssr');
@@ -32,7 +32,7 @@ test('search, favorites and recent work from localStorage', async ({ page }) => 
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/image\/crop\/?$/);
 
-  await page.goto('/');
+  await page.goto('/tools/');
   await expect(page.locator('.chip', { hasText: 'Crop' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Compress: add to favorites' }).click();

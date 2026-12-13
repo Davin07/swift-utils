@@ -97,6 +97,7 @@ export function RotateTool() {
 
   return (
     <Workbench
+      loaded={state.kind === 'ready'}
       stageLabel="Rotate preview"
       controls={
         <>

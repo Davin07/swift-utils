@@ -102,6 +102,7 @@ export function StripTool() {
 
   return (
     <Workbench
+      loaded={state.kind === 'ready'}
       stageLabel="Strip preview"
       controls={
         <>

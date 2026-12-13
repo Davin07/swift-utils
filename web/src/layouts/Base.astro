@@ -27,7 +27,9 @@ const site = Astro.site;
 if (!site) throw new Error('Set `site` in astro.config.mjs before building.');
 const canonical = new URL(path, site).href;
 const ogImage = new URL('/og.png', site).href;
-const section = path.startsWith('/image') || path.startsWith('/images')
+const section = path.startsWith('/tools')
+  ? 'tools'
+  : path.startsWith('/image') || path.startsWith('/images')
   ? 'image'
   : path.startsWith('/pdf')
     ? 'pdf'
@@ -80,7 +82,7 @@ const structuredData = tool
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#f7f5ee" />
+    <meta name="theme-color" content="#101623" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
     {structuredData ? <script type="application/ld+json" set:html={JSON.stringify(structuredData)} /> : null}
@@ -97,6 +99,7 @@ const structuredData = tool
       <div class="container header-inner">
         <a class="wordmark" href="/" aria-label="SwiftUtils home">Swift<span>Utils</span></a>
         <nav class="nav-links" aria-label="Main">
+          <a href="/tools/" aria-current={section === 'tools' ? 'page' : undefined}>Tools</a>
           <a href="/image/" aria-current={section === 'image' ? 'page' : undefined}>
             Image <span class="nav-count">{counts.image}</span>
           </a>

@@ -208,6 +208,7 @@ export function BatchTool() {
 
   return (
     <Workbench
+      loaded={entries.length > 0}
       stageLabel="Batch files"
       controls={
         <>
