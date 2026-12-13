@@ -37,5 +37,16 @@
   },
   "engines": {
     "node": ">=20.0.0"
+  },
+  "description": "Local-first file tools in the browser: compress images, merge PDFs, convert Word documents. Nothing is uploaded.",
+  "license": "MIT",
+  "homepage": "https://swift-utils.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Davin07/swift-utils.git",
+    "directory": "web"
+  },
+  "bugs": {
+    "url": "https://github.com/Davin07/swift-utils/issues"
   }
 }
