@@ -1,4 +1,4 @@
-const VERSION = 'swiftutils-v1';
+const VERSION = 'swiftutils-v2';
 const SHELL = ['/', '/tools/', '/image/', '/pdf/', '/word/', '/about/', '/site.webmanifest'];
 
 self.addEventListener('install', (event) => {
