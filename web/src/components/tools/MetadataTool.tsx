@@ -78,6 +78,7 @@ export function MetadataTool() {
 
   return (
     <Workbench
+      loaded={state.kind === 'ready'}
       stageLabel="Metadata"
       controls={
         <>

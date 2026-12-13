@@ -180,6 +180,7 @@ export function CropTool() {
 
   return (
     <Workbench
+      loaded={state.kind === 'ready'}
       stageLabel="Crop preview"
       controls={
         <>

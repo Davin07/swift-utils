@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { CATEGORY_LABEL, type ToolCategory, type ToolEntry } from '../data/tools';
 
 const FAVORITES_KEY = 'swiftutils:favorites';
@@ -28,6 +28,77 @@ type HubProps = {
 };
 
 const ORDER: ToolCategory[] = ['image', 'pdf', 'word'];
+
+const iconProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2.2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+  focusable: false,
+} as const;
+
+const TOOL_ICONS: Record<string, ReactNode> = {
+  compress: (
+    <svg {...iconProps}>
+      <path d="M4 4l5.5 5.5M20 4l-5.5 5.5M4 20l5.5-5.5M20 20l-5.5-5.5" />
+      <path d="M7.5 4H4v3.5M16.5 4H20v3.5M7.5 20H4v-3.5M16.5 20H20v-3.5" />
+    </svg>
+  ),
+  convert: (
+    <svg {...iconProps}>
+      <path d="M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4" />
+    </svg>
+  ),
+  resize: (
+    <svg {...iconProps}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+      <path d="M8.5 15.5L15.5 8.5M11 8.5h4.5V13M13 15.5H8.5V11" />
+    </svg>
+  ),
+  crop: (
+    <svg {...iconProps}>
+      <path d="M6 3v15h15M3 6h15v15" />
+    </svg>
+  ),
+  rotate: (
+    <svg {...iconProps}>
+      <path d="M20 12a8 8 0 1 1-2.2-5.7M18.5 3v3.5H15" />
+    </svg>
+  ),
+  metadata: (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5" />
+      <circle cx="12" cy="7.8" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  ),
+  'strip-metadata': (
+    <svg {...iconProps}>
+      <path d="M12 3l7 2.6V12c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V5.6z" />
+      <path d="M8.5 8.5l7 7" />
+    </svg>
+  ),
+  batch: (
+    <svg {...iconProps}>
+      <rect x="4" y="8" width="13" height="13" rx="2" />
+      <path d="M8 8V4h12v12h-4" />
+    </svg>
+  ),
+};
+
+const FORMAT_TAG: Record<string, string> = {
+  compress: 'JPEG · PNG · WebP',
+  convert: 'PNG · JPEG · WebP · AVIF',
+  resize: 'JPEG · PNG · WebP',
+  crop: 'PNG · JPEG · WebP',
+  rotate: 'JPEG · PNG · WebP',
+  metadata: 'EXIF read',
+  'strip-metadata': 'EXIF strip',
+  batch: 'ZIP archive',
+};
 
 export function Hub({ tools, variant }: HubProps) {
   const [query, setQuery] = useState('');
@@ -73,6 +144,10 @@ export function Hub({ tools, variant }: HubProps) {
   return (
     <div>
       <div className="search-box" role="search">
+        <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M16 16l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
         <input
           ref={inputRef}
           type="search"
@@ -98,35 +173,31 @@ export function Hub({ tools, variant }: HubProps) {
         first match.
       </p>
 
-      <div className="shelf">
-        <span className="shelf-title">Favorites</span>
-        <div className="chip-row">
-          {favoriteTools.length > 0 ? (
-            favoriteTools.map((tool) => (
+      {favoriteTools.length > 0 ? (
+        <div className="shelf">
+          <span className="shelf-title">Favorites</span>
+          <div className="chip-row">
+            {favoriteTools.map((tool) => (
               <a className="chip" key={tool.id} href={tool.href}>
                 {tool.name}
               </a>
-            ))
-          ) : (
-            <span className="shelf-empty">Star a tool to pin it here.</span>
-          )}
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
-      <div className="shelf">
-        <span className="shelf-title">Recent</span>
-        <div className="chip-row">
-          {recentTools.length > 0 ? (
-            recentTools.map((tool) => (
+      {recentTools.length > 0 ? (
+        <div className="shelf">
+          <span className="shelf-title">Recent</span>
+          <div className="chip-row">
+            {recentTools.map((tool) => (
               <a className="chip" key={tool.id} href={tool.href}>
                 {tool.name}
               </a>
-            ))
-          ) : (
-            <span className="shelf-empty">Tools you open appear here.</span>
-          )}
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {normalized.length > 0 && visibleTools.length === 0 ? (
         <p className="shelf-empty" role="status" style={{ paddingTop: 'var(--space-sm)' }}>
@@ -150,18 +221,61 @@ export function Hub({ tools, variant }: HubProps) {
                 </div>
               ) : null}
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-                {categoryTools.map((tool, index) => {
+                {categoryTools.map((tool) => {
                   const saved = favorites.includes(tool.id);
                   return (
-                    <li className="ledger-row" key={tool.id} hidden={!matches(tool)}>
-                      <span className="ledger-index" aria-hidden="true">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
+                    <li
+                      className="ledger-row"
+                      key={tool.id}
+                      hidden={!matches(tool)}
+                      style={
+                        {
+                          '--cat':
+                            tool.category === 'image'
+                              ? 'var(--color-cat-image)'
+                              : tool.category === 'pdf'
+                                ? 'var(--color-cat-pdf)'
+                                : 'var(--color-cat-word)',
+                        } as CSSProperties
+                      }
+                    >
                       <div className="ledger-body">
+                        <span className="ledger-glyph" aria-hidden="true">
+                          {TOOL_ICONS[tool.id] ?? (tool.category === 'image' ? (
+                            <svg viewBox="0 0 24 24" focusable="false">
+                              <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="2.2" />
+                              <circle cx="9" cy="10" r="1.7" fill="currentColor" />
+                              <path d="M4 17l5-4 4 3 3-2 4 3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+                            </svg>
+                          ) : tool.category === 'pdf' ? (
+                            <svg viewBox="0 0 24 24" focusable="false">
+                              <path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+                              <path d="M14 3v4h4M10 13h5M10 17h5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                            </svg>
+                          ) : (
+                            <svg viewBox="0 0 24 24" focusable="false">
+                              <path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+                              <text x="9.5" y="17.5" fontSize="9" fontWeight="700" fill="currentColor">
+                                W
+                              </text>
+                            </svg>
+                          ))}
+                        </span>
                         <a className="ledger-name" href={tool.href}>
                           {tool.name}
                         </a>
                         <p className="ledger-blurb">{tool.blurb}</p>
+                      </div>
+                      <div className="ledger-meta-block">
+                        <span className="ledger-format" aria-hidden="true">
+                          {FORMAT_TAG[tool.id] ??
+                            (tool.category === 'pdf' ? 'PDF' : tool.category === 'word' ? 'DOCX' : (tool.accepted.split(',')[0] ?? 'JPEG').trim())}
+                        </span>
+                        <span className="ledger-meta">
+                          {tool.accepted.split(',').filter(Boolean).length === 1
+                            ? '1 format · Local'
+                            : `${tool.accepted.split(',').filter(Boolean).length} formats · Local`}
+                        </span>
                       </div>
                       <div className="ledger-actions">
                         <button
@@ -169,6 +283,7 @@ export function Hub({ tools, variant }: HubProps) {
                           className="star"
                           aria-pressed={saved}
                           aria-label={`${tool.name}: ${saved ? 'remove from favorites' : 'add to favorites'}`}
+                          title={saved ? 'Remove from favorites' : 'Add to favorites'}
                           onClick={() => toggleFavorite(tool.id)}
                         >
                           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -180,7 +295,11 @@ export function Hub({ tools, variant }: HubProps) {
                               strokeLinejoin="round"
                             />
                           </svg>
+                          <span className="star-label" aria-hidden="true">
+                            {saved ? 'Saved' : 'Save'}
+                          </span>
                         </button>
+                        <span className="ledger-chevron" aria-hidden="true">›</span>
                       </div>
                     </li>
                   );

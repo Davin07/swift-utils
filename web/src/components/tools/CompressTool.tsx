@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ControlRow } from '../ControlRow';
 import { DownloadButton } from '../DownloadButton';
 import { DropZone } from '../DropZone';
@@ -14,6 +14,7 @@ import {
   type EncodedImage,
   type OutputFormat,
 } from '../../lib/encode';
+import { ComparePreview } from './ComparePreview';
 import { ImagePreview } from './ImagePreview';
 import { useEncodedResult } from './useEncodedResult';
 import { useFormatSupport } from './useFormatSupport';
@@ -46,8 +47,36 @@ export function CompressTool() {
 
   const lossless = format === 'png';
 
+  const [resultBitmap, setResultBitmap] = useState<ImageBitmap | null>(null);
+  const resultBlob = result?.blob ?? null;
+  useEffect(() => {
+    if (!resultBlob) {
+      setResultBitmap(null);
+      return;
+    }
+    let cancelled = false;
+    let decoded: ImageBitmap | undefined;
+    createImageBitmap(resultBlob)
+      .then((bitmap) => {
+        if (cancelled) {
+          bitmap.close();
+          return;
+        }
+        decoded = bitmap;
+        setResultBitmap(bitmap);
+      })
+      .catch(() => {
+        if (!cancelled) setResultBitmap(null);
+      });
+    return () => {
+      cancelled = true;
+      decoded?.close();
+    };
+  }, [resultBlob]);
+
   return (
     <Workbench
+      loaded={state.kind === 'ready'}
       stageLabel="Compression preview"
       controls={
         <>
@@ -56,7 +85,6 @@ export function CompressTool() {
               id="compress-format"
               className="select"
               value={format}
-              disabled={!ready}
               onChange={(event) => {
                 const value = event.target.value;
                 if (isOutputFormat(value)) setFormat(value);
@@ -77,18 +105,44 @@ export function CompressTool() {
           >
             <input
               id="compress-quality"
+              className="range-fill"
+              style={{ '--fill': `${Math.round(((quality - 5) / 95) * 100)}%` } as CSSProperties}
               type="range"
               min={5}
               max={100}
               step={1}
               value={quality}
-              disabled={!ready || lossless}
+              disabled={lossless}
               onChange={(event) => setQuality(Number(event.target.value))}
             />
+            <div className="slider-ticks" aria-hidden="true">
+              <span>Low</span>
+              <span>50%</span>
+              <span>High</span>
+            </div>
           </ControlRow>
 
-          <p className="note">
-            Dimensions stay the same. The file is re-encoded, so EXIF, GPS and the camera fields are dropped.
+          <details className="panel-details">
+            <summary>Quality notes</summary>
+            <p className="note">
+              Most photos stay identical at 80% quality. Below 50%, softness shows in foliage and text, so check the
+              100% crop.
+            </p>
+            <p className="note">JPEG is smallest for photos. PNG keeps exact pixels and suits screenshots and line art.</p>
+          </details>
+          <p className="panel-summary" key={result ? 'settled' : 'pending'}>
+            <span>
+              {result ? (
+                <>Download includes the full-size result.</>
+              ) : (
+                <>
+                  Output will be: <strong>your image, compressed</strong>
+                </>
+              )}
+            </span>
+            <span>
+              {FORMAT_LABEL[format]} at {lossless ? 'lossless' : `${quality}%`}
+            </span>
           </p>
 
           {supported === false ? (
@@ -99,21 +153,32 @@ export function CompressTool() {
     >
       {state.kind !== 'ready' ? (
         <DropZone
-          label="Drop an image, paste one, or choose a file"
-          hint="One image. Processed here in the tab; nothing is sent anywhere."
+          label="Drag an image here, or paste one"
+          hint="One image. Processed in this tab; nothing is sent anywhere."
           disabled={state.kind === 'loading'}
+          sample={{ url: '/images/photo-original.jpg', name: 'alpine-lake.jpg' }}
           onFiles={(files) => void load(files)}
         />
       ) : (
         <>
           <div className="preview-well">
-            <ImagePreview bitmap={state.bitmap} label={`Preview of ${state.file.name}`} />
+            {resultBitmap ? (
+              <ComparePreview
+                source={state.bitmap}
+                result={resultBitmap}
+                sourceLabel={`Original ${state.file.name} compared with the compressed result`}
+                resultLabel={`Compressed result of ${state.file.name}`}
+              />
+            ) : (
+              <ImagePreview bitmap={state.bitmap} label={`Preview of ${state.file.name}`} />
+            )}
           </div>
           <FileSummary
             fileName={state.file.name}
             source={{ bytes: state.bytes, width: state.width, height: state.height }}
             result={result ? { bytes: result.blob.size, width: result.width, height: result.height, format } : undefined}
             resultName={result?.filename}
+            resultDetail={result ? (lossless ? 'lossless' : `${quality}%`) : undefined}
             note={busy ? 'Encoding…' : error ? undefined : 'Ready to download.'}
           />
           {error ? <ErrorNote title="Encoding failed" message={error} /> : null}

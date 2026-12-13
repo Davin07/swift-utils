@@ -48,6 +48,7 @@ export function ConvertTool() {
 
   return (
     <Workbench
+      loaded={state.kind === 'ready'}
       stageLabel="Conversion preview"
       controls={
         <>

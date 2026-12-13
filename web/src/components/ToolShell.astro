@@ -1,9 +1,10 @@
 ---
+import { findTool } from '../data/tools';
+
 type Props = {
   title: string;
   description: string;
   effect: string;
-  accepted: string;
   toolId: string;
   backHref?: string;
   backLabel?: string;
@@ -13,11 +14,12 @@ const {
   title,
   description,
   effect,
-  accepted,
   toolId,
   backHref = '/image/',
   backLabel = 'Image tools',
 } = Astro.props;
+
+const isImageTool = findTool(toolId)?.category === 'image';
 ---
 
 <main id="main" class="container tool-page" data-tool-page={toolId}>
@@ -29,10 +31,6 @@ const {
     <p class="tool-lede">{description}</p>
     <dl class="tool-facts">
       <div>
-        <dt>Accepted here</dt>
-        <dd>{accepted}</dd>
-      </div>
-      <div>
         <dt>What happens to the file</dt>
         <dd>{effect}</dd>
       </div>
@@ -43,4 +41,28 @@ const {
     </dl>
   </header>
   <slot />
+  {
+    isImageTool ? (
+      <section class="example-band" aria-labelledby="example-heading">
+        <h2 id="example-heading">Worked example (illustrative)</h2>
+        <p>
+          The same photograph at the lowest quality setting, shown at 100%. Your own result above uses your file
+          and your settings, and shows its own receipt before you download.
+        </p>
+        <details class="example-details">
+          <summary>See lowest-quality example</summary>
+          <div class="example-pair">
+          <figure>
+            <img src="/images/proof-original.jpg" alt="100% crop of the example photograph at full quality: cliff, trees and rock" width="700" height="511" loading="lazy" />
+            <figcaption class="mono">Original · 385 kB file, 100% crop</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/proof-compressed.jpg" alt="The same 100% crop after heavy compression, visibly softer" width="700" height="511" loading="lazy" />
+            <figcaption class="mono">Compressed · lowest quality, 100% crop</figcaption>
+          </figure>
+          </div>
+        </details>
+      </section>
+    ) : null
+  }
 </main>

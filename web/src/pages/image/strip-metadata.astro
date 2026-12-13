@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: strip-metadata');
     title="Strip metadata"
     description="Remove EXIF, GPS, XMP and comments. JPEG files are stripped losslessly; other formats are re-encoded and labelled as such."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
   >
     <StripTool client:visible />

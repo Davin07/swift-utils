@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: batch');
     title="Batch convert images"
     description="Add up to 40 images, convert them in the tab, and take one ZIP with the total size before and after."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
   >
     <BatchTool client:visible />

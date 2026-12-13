@@ -18,7 +18,6 @@ if (!tool) throw new Error('Missing tool data: metadata');
     title="Inspect image metadata"
     description="Read EXIF, camera, dimensions and colour profile. GPS coordinates are called out as a warning."
     effect={tool.effect}
-    accepted={tool.accepted}
     toolId={tool.id}
   >
     <MetadataTool client:visible />
