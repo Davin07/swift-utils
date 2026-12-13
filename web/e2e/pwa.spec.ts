@@ -11,7 +11,12 @@ test('the service worker caches the shell and a visited tool page', async ({ pag
   await expect(page.locator('h1')).toBeVisible();
 
   const cached = await page.evaluate(async () => {
-    const cache = await caches.open('swiftutils-v1');
+    // Read the cache the worker actually created instead of pinning a name:
+    // bumping VERSION in public/sw.js must not break this test.
+    const keys = await caches.keys();
+    const name = keys.find((key) => key.startsWith('swiftutils-')) ?? keys[0];
+    if (!name) return { shell: false, tool: false };
+    const cache = await caches.open(name);
     return {
       shell: Boolean(await cache.match('/')),
       tool: Boolean(await cache.match('/image/compress')),
