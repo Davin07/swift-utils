@@ -1,5 +1,7 @@
 # SwiftUtils
 
+[![CI](https://github.com/Davin07/swift-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/Davin07/swift-utils/actions/workflows/ci.yml)
+
 File tools that run in your browser tab. Compress an image, merge a PDF, convert a Word document. Nothing is uploaded, nothing needs an account, and after the first load it works offline.
 
 Live: **https://swift-utils.pages.dev**
