@@ -144,3 +144,31 @@ test('mobile: the pane toggle switches panes with no horizontal overflow', async
   }));
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth + 1);
 });
+
+test('wide screens use the viewport for the panes and paper instead of the centered page cap', async ({ page }) => {
+  await page.setViewportSize({ width: 2400, height: 1200 });
+  await page.reload();
+  await hydrated(page);
+
+  const metrics = await page.evaluate(() => {
+    const editor = document.querySelector('[data-latex-editor]')!.getBoundingClientRect();
+    const source = document.querySelector('.latex-source-panel')!.getBoundingClientRect();
+    const paper = document.querySelector('.latex-paper')!.getBoundingClientRect();
+    return {
+      viewport: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      left: editor.left,
+      right: window.innerWidth - editor.right,
+      editorWidth: editor.width,
+      sourceWidth: source.width,
+      paperWidth: paper.width,
+    };
+  });
+
+  expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.viewport + 1);
+  expect(metrics.left).toBeLessThanOrEqual(48);
+  expect(metrics.right).toBeLessThanOrEqual(48);
+  expect(metrics.editorWidth).toBeGreaterThan(2200);
+  expect(metrics.sourceWidth).toBeGreaterThan(1050);
+  expect(metrics.paperWidth).toBeGreaterThan(1000);
+});

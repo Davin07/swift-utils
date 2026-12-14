@@ -22,6 +22,7 @@ if (!tool) throw new Error('Missing tool data: latex-editor');
     toolId={tool.id}
     backHref="/latex/"
     backLabel="LaTeX tools"
+    wide
   >
     <LatexEditor client:only="react" />
   </ToolShell>
