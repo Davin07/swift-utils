@@ -35,13 +35,16 @@ const section = path.startsWith('/tools')
     ? 'pdf'
     : path.startsWith('/word')
       ? 'word'
-      : path.startsWith('/about')
-        ? 'about'
-        : 'home';
+      : path.startsWith('/latex')
+        ? 'latex'
+        : path.startsWith('/about')
+          ? 'about'
+          : 'home';
 const counts = {
   image: TOOLS.filter((tool) => tool.category === 'image').length,
   pdf: TOOLS.filter((tool) => tool.category === 'pdf').length,
   word: TOOLS.filter((tool) => tool.category === 'word').length,
+  latex: TOOLS.filter((tool) => tool.category === 'latex').length,
 };
 const tool = toolId ? findTool(toolId) : undefined;
 const structuredData = tool
@@ -82,7 +85,28 @@ const structuredData = tool
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#101623" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f0f4f9" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        let stored = null;
+        try {
+          stored = localStorage.getItem('swiftutils:theme');
+        } catch {
+          /* Storage can be disabled; fall back to the OS preference. */
+        }
+        const theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        root.dataset.theme = theme;
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f141b' : '#f0f4f9');
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
     {structuredData ? <script type="application/ld+json" set:html={JSON.stringify(structuredData)} /> : null}
@@ -109,7 +133,45 @@ const structuredData = tool
           <a href="/word/" aria-current={section === 'word' ? 'page' : undefined}>
             Word <span class="nav-count">{counts.word}</span>
           </a>
+          <a href="/latex/" aria-current={section === 'latex' ? 'page' : undefined}>
+            LaTeX <span class="nav-count">{counts.latex}</span>
+          </a>
           <a href="/about/" aria-current={section === 'about' ? 'page' : undefined}>About</a>
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            <svg
+              class="theme-icon theme-icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.4 8.4 0 1 0 10.6 10.6Z" />
+            </svg>
+            <svg
+              class="theme-icon theme-icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -120,6 +182,49 @@ const structuredData = tool
         <p><a href="/about/">How it works</a></p>
       </div>
     </footer>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector('[data-theme-toggle]');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const key = 'swiftutils:theme';
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const apply = (theme) => {
+          root.dataset.theme = theme;
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f141b' : '#f0f4f9');
+          if (!toggle) return;
+          const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+          toggle.setAttribute('aria-label', label);
+          toggle.setAttribute('title', label);
+        };
+        const readStored = () => {
+          try {
+            const value = localStorage.getItem(key);
+            return value === 'light' || value === 'dark' ? value : null;
+          } catch {
+            return null;
+          }
+        };
+        const current = () => (root.dataset.theme === 'dark' ? 'dark' : 'light');
+        apply(readStored() || current());
+        if (toggle) {
+          toggle.addEventListener('click', () => {
+            const next = current() === 'dark' ? 'light' : 'dark';
+            try {
+              localStorage.setItem(key, next);
+            } catch {
+              /* Storage can be disabled; the chosen theme still applies for this page view. */
+            }
+            apply(next);
+          });
+        }
+        media.addEventListener('change', (event) => {
+          if (readStored()) return;
+          apply(event.matches ? 'dark' : 'light');
+        });
+      })();
+    </script>
 
     {toolId ? (
       <script is:inline>

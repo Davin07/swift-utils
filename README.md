@@ -21,8 +21,9 @@ The UI takes the same position. Where a tool claims a saving, it shows the recei
 | Image (8) | Compress, Convert, Resize, Crop, Rotate and flip, Inspect metadata, Strip metadata, Batch convert |
 | PDF (9) | Merge, Split, Compress, Organise pages, Images to PDF, PDF to PNG or JPG, Watermark, Sign, Inspect or strip metadata |
 | Word (4) | DOCX to HTML, DOCX to Markdown, DOCX to plain text, HTML or Markdown to DOCX |
+| LaTeX (1) | Live editor with a typeset preview, math, templates, diagnostics, autosave, .tex import/export and print-to-PDF |
 
-All 21 run client-side. The home page demo is not a mock: the "compressed" image is a real quality-80 encode (319 kB from 385 kB), produced by the same browser encoder the compress tool uses.
+All 22 run client-side. The home page demo is not a mock: the "compressed" image is a real quality-80 encode (319 kB from 385 kB), produced by the same browser encoder the compress tool uses. The LaTeX editor typesets a practical LaTeX subset in the tab with KaTeX; it is not a full TeX distribution, so custom packages, bibliography compilation and `\includegraphics` are not compiled.
 
 ## Stack
 
@@ -30,7 +31,9 @@ All 21 run client-side. The home page demo is not a mock: the "compressed" image
 - [Tailwind 4](https://tailwindcss.com/) via `@tailwindcss/vite`
 - TypeScript, Vitest for unit tests, Playwright for end-to-end
 - `pdf-lib` and `pdfjs-dist` for PDF work, `fflate` for zip, `exifr` for EXIF
+- `katex` for the live LaTeX preview
 - IBM Plex Sans and Mono via Fontsource
+- A light and dark theme, switched from the header and remembered in localStorage; the first visit follows the OS preference
 - A small service worker caches the shell and visited pages; navigations stay network-first, assets are cache-first
 
 ## Repository layout
@@ -39,7 +42,7 @@ All 21 run client-side. The home page demo is not a mock: the "compressed" image
 web/                 the application
   src/pages/         routes: landing, tools hub, per-tool pages
   src/components/    shared UI, Workbench shell, tool components
-  src/lib/           encoders, PDF and DOCX plumbing, byte formatting
+  src/lib/           encoders, PDF, DOCX and LaTeX plumbing, byte formatting
   src/data/tools.ts  the tool registry (name, category, accepted formats, route)
   public/            images, manifest, service worker
   e2e/               Playwright specs
@@ -62,8 +65,8 @@ Other commands:
 npm run build      # static build into web/dist
 npm run preview    # serve the build on :4322
 npm run check      # astro check (types and diagnostics)
-npm test           # Vitest, 75 tests
-npm run test:e2e   # Playwright, 28 tests across chromium
+npm test           # Vitest, 105 tests
+npm run test:e2e   # Playwright, end-to-end specs across chromium
 npm run shots      # regenerate screenshot fixtures
 ```
 

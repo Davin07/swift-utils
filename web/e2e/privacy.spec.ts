@@ -15,6 +15,8 @@ test('no request leaves the site origin', async ({ page }) => {
   await page.goto('/images/batch');
   await page.goto('/pdf/merge');
   await page.goto('/word/docx-to-markdown');
+  await page.goto('/latex/');
+  await page.goto('/latex/editor');
 
   expect(external).toEqual([]);
 });

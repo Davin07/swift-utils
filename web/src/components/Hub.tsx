@@ -27,7 +27,7 @@ type HubProps = {
   variant: 'hub' | ToolCategory;
 };
 
-const ORDER: ToolCategory[] = ['image', 'pdf', 'word'];
+const ORDER: ToolCategory[] = ['image', 'pdf', 'word', 'latex'];
 
 const iconProps = {
   viewBox: '0 0 24 24',
@@ -87,6 +87,14 @@ const TOOL_ICONS: Record<string, ReactNode> = {
       <path d="M8 8V4h12v12h-4" />
     </svg>
   ),
+  'latex-editor': (
+    <svg {...iconProps}>
+      <path d="M7 3h7l4 4v14H7z" />
+      <path d="M14 3v4h4" />
+      <path d="M10 9.5h5M10 13h5" />
+      <path d="M9.5 15.5c.8-.9 1.7-.9 2.5 0s1.7.9 2.5 0" />
+    </svg>
+  ),
 };
 
 const FORMAT_TAG: Record<string, string> = {
@@ -98,6 +106,7 @@ const FORMAT_TAG: Record<string, string> = {
   metadata: 'EXIF read',
   'strip-metadata': 'EXIF strip',
   batch: 'ZIP archive',
+  'latex-editor': 'TEX · LIVE',
 };
 
 export function Hub({ tools, variant }: HubProps) {
@@ -235,7 +244,9 @@ export function Hub({ tools, variant }: HubProps) {
                               ? 'var(--color-cat-image)'
                               : tool.category === 'pdf'
                                 ? 'var(--color-cat-pdf)'
-                                : 'var(--color-cat-word)',
+                                : tool.category === 'latex'
+                                  ? 'var(--color-cat-latex)'
+                                  : 'var(--color-cat-word)',
                         } as CSSProperties
                       }
                     >
@@ -251,6 +262,13 @@ export function Hub({ tools, variant }: HubProps) {
                             <svg viewBox="0 0 24 24" focusable="false">
                               <path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
                               <path d="M14 3v4h4M10 13h5M10 17h5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                            </svg>
+                          ) : tool.category === 'latex' ? (
+                            <svg viewBox="0 0 24 24" focusable="false">
+                              <path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+                              <path d="M14 3v4h4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+                              <path d="M10 9.5h5M10 13h5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                              <path d="M9.5 15.5c.8-.9 1.7-.9 2.5 0s1.7.9 2.5 0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
                             </svg>
                           ) : (
                             <svg viewBox="0 0 24 24" focusable="false">
@@ -269,7 +287,13 @@ export function Hub({ tools, variant }: HubProps) {
                       <div className="ledger-meta-block">
                         <span className="ledger-format" aria-hidden="true">
                           {FORMAT_TAG[tool.id] ??
-                            (tool.category === 'pdf' ? 'PDF' : tool.category === 'word' ? 'DOCX' : (tool.accepted.split(',')[0] ?? 'JPEG').trim())}
+                            (tool.category === 'pdf'
+                              ? 'PDF'
+                              : tool.category === 'word'
+                                ? 'DOCX'
+                                : tool.category === 'latex'
+                                  ? 'TEX · LIVE'
+                                  : (tool.accepted.split(',')[0] ?? 'JPEG').trim())}
                         </span>
                         <span className="ledger-meta">
                           {tool.accepted.split(',').filter(Boolean).length === 1

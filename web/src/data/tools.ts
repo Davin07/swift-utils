@@ -1,4 +1,4 @@
-export type ToolCategory = 'image' | 'pdf' | 'word';
+export type ToolCategory = 'image' | 'pdf' | 'word' | 'latex';
 
 export type ToolEntry = {
   id: string;
@@ -15,6 +15,7 @@ export const CATEGORY_LABEL: Record<ToolCategory, string> = {
   image: 'Image',
   pdf: 'PDF',
   word: 'Word',
+  latex: 'LaTeX',
 };
 
 export const TOOLS: ToolEntry[] = [
@@ -207,6 +208,15 @@ export const TOOLS: ToolEntry[] = [
     effect: 'Builds a .docx package from headings, paragraphs, lists, links and tables. CSS and images are dropped.',
     accepted: 'HTML, Markdown',
   },
+  {
+    id: 'latex-editor',
+    name: 'LaTeX editor',
+    href: '/latex/editor',
+    blurb: 'Write LaTeX with a live typeset preview, math, templates, diagnostics and local autosave.',
+    category: 'latex',
+    effect: 'Renders a practical LaTeX subset in this tab with KaTeX: sections, lists, tables, links, verbatim and math. It is not a full TeX distribution, custom packages are ignored, and PDF export uses the browser print dialog.',
+    accepted: 'LaTeX (.tex)',
+  },
 ];
 
 export const IMAGE_TOOLS = TOOLS.filter((tool) => tool.category === 'image');
@@ -214,6 +224,8 @@ export const IMAGE_TOOLS = TOOLS.filter((tool) => tool.category === 'image');
 export const PDF_TOOLS = TOOLS.filter((tool) => tool.category === 'pdf');
 
 export const WORD_TOOLS = TOOLS.filter((tool) => tool.category === 'word');
+
+export const LATEX_TOOLS = TOOLS.filter((tool) => tool.category === 'latex');
 
 export function toolsFor(category: ToolCategory): ToolEntry[] {
   return TOOLS.filter((tool) => tool.category === category);
