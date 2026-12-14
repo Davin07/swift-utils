@@ -82,7 +82,9 @@ SITE_URL=https://your.domain npm run build
 npx wrangler pages deploy dist --project-name swift-utils
 ```
 
-`SITE_URL` sets the canonical origin used by the sitemap and metadata; it defaults to `https://swift-utils.pages.dev`. If you change the demo images or styles, bump `VERSION` in `public/sw.js` so returning visitors drop the old cache.
+ `SITE_URL` sets the canonical origin used by the sitemap and metadata; it defaults to `https://swift-utils.pages.dev`. If you change the demo images or styles, bump `VERSION` in `public/sw.js` so returning visitors drop the old cache.
+
+Pull requests run the full check suite in `.github/workflows/ci.yml`. A merge to `master` only builds and deploys via `.github/workflows/deploy.yml`; it does not rerun the tests because a squash merge keeps the tested PR tree.
 
 ## Privacy model
 

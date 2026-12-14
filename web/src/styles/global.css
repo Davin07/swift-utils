@@ -965,6 +965,12 @@ input[type="range"]:disabled {
   padding-block: var(--space-lg) var(--space-2xl);
 }
 
+/* Wide workbenches (the LaTeX editor) trade the centered page cap for screen width. */
+.tool-page-wide {
+  max-width: none;
+  padding-inline: clamp(var(--space-md), 2.5vw, var(--space-xl));
+}
+
 .breadcrumb {
   font-size: 13px;
   color: var(--color-muted);

@@ -8,6 +8,8 @@ type Props = {
   toolId: string;
   backHref?: string;
   backLabel?: string;
+  /** Removes the page max-width for full-width workbenches such as the LaTeX editor. */
+  wide?: boolean;
 };
 
 const {
@@ -17,12 +19,13 @@ const {
   toolId,
   backHref = '/image/',
   backLabel = 'Image tools',
+  wide = false,
 } = Astro.props;
 
 const isImageTool = findTool(toolId)?.category === 'image';
 ---
 
-<main id="main" class="container tool-page" data-tool-page={toolId}>
+<main id="main" class:list={['container', 'tool-page', { 'tool-page-wide': wide }]} data-tool-page={toolId}>
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href={backHref}>{backLabel}</a>
   </nav>

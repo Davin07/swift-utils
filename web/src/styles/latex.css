@@ -446,10 +446,10 @@
 
 .latex-paper {
   width: 100%;
-  max-width: 820px;
+  max-width: 1120px;
   min-height: 100%;
   margin-inline: auto;
-  padding: 2.75em 3em;
+  padding: 2.75em clamp(1.5em, 2.6vw, 3.5em);
   border: 1px solid var(--latex-paper-rule);
   border-radius: 2px;
   background: var(--latex-paper-bg);
