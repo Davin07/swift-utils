@@ -18,6 +18,8 @@ test('robots.txt and the generated sitemap are reachable', async ({ page, reques
   expect(sitemapText).toContain('/images/batch');
   expect(sitemapText).toContain('/pdf/merge');
   expect(sitemapText).toContain('/word/to-docx');
+  expect(sitemapText).toContain('/latex/');
+  expect(sitemapText).toContain('/latex/editor');
 
   await page.goto('/about/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

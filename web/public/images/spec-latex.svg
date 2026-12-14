@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">A typeset LaTeX page with a displayed equation</title>
+  <desc id="desc">A paper sheet on a desk showing a title, a paragraph, Euler's identity as a displayed equation, and a short list.</desc>
+
+  <!-- Desk backdrop -->
+  <rect width="800" height="600" fill="#e7ebf0"/>
+  <rect y="468" width="800" height="132" fill="#dde3ea"/>
+  <rect y="468" width="800" height="2" fill="#c3ccd7"/>
+  <circle cx="92" cy="96" r="5" fill="#8a93a3"/>
+  <circle cx="712" cy="512" r="5" fill="#8a93a3"/>
+  <path d="M64 524h92M660 84h76" stroke="#aeb8c6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Sheet shadow and paper -->
+  <rect x="184" y="70" width="452" height="486" rx="4" fill="#c6cdd8"/>
+  <g transform="rotate(-1.1 400 300)">
+    <rect x="170" y="56" width="452" height="486" rx="4" fill="#fcfaf5" stroke="#b6bfcb" stroke-width="2"/>
+    <rect x="170" y="56" width="452" height="10" rx="4" fill="#7a3b8f"/>
+    <rect x="170" y="61" width="452" height="5" fill="#7a3b8f"/>
+
+    <!-- Live stamp -->
+    <g transform="rotate(3 548 96)">
+      <rect x="488" y="80" width="120" height="32" rx="3" fill="#171d29"/>
+      <circle cx="506" cy="96" r="5" fill="#d43a2a"/>
+      <text x="520" y="101" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#f4f1e8">.tex · live</text>
+    </g>
+
+    <!-- Title block -->
+    <text x="400" y="148" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="42" font-weight="700" fill="#171d29">Euler&#8217;s Identity</text>
+    <text x="400" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="#7a3b8f">SWIFTUTILS · LATEX</text>
+    <path d="M286 198h228" stroke="#c22e22" stroke-width="3"/>
+    <path d="M372 208h56" stroke="#171d29" stroke-width="1.6"/>
+
+    <!-- Paragraph -->
+    <text x="400" y="254" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="20" fill="#394253">A short note, typeset as you type, where</text>
+    <text x="400" y="282" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="20" fill="#394253">the source and the page sit side by side.</text>
+
+    <!-- Displayed equation -->
+    <rect x="238" y="312" width="324" height="72" rx="3" fill="#f0e7f3" stroke="#d3bbde" stroke-width="1.5"/>
+    <text x="400" y="362" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="42" font-style="italic" fill="#171d29"><tspan>e</tspan><tspan dy="-20" font-size="26">i&#960;</tspan><tspan dy="20"> + 1 = 0</tspan></text>
+
+    <!-- Short list -->
+    <g font-family="Georgia, 'Times New Roman', Times, serif" font-size="19" fill="#394253">
+      <rect x="258" y="420" width="9" height="9" fill="#7a3b8f"/>
+      <text x="280" y="430">Sections, lists and tables</text>
+      <rect x="258" y="450" width="9" height="9" fill="#c22e22"/>
+      <text x="280" y="460">Math, rendered live</text>
+      <rect x="258" y="480" width="9" height="9" fill="#171d29"/>
+      <text x="280" y="490">Nothing leaves the tab</text>
+    </g>
+
+    <text x="400" y="526" text-anchor="middle" font-family="Georgia, 'Times New Roman', Times, serif" font-size="16" fill="#7c8696">1</text>
+  </g>
+</svg>

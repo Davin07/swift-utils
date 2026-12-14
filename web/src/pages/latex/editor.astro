@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import LatexEditor from '../../components/tools/latex/LatexEditor';
+import { findTool } from '../../data/tools';
+import '../../styles/latex.css';
+
+const tool = findTool('latex-editor');
+if (!tool) throw new Error('Missing tool data: latex-editor');
+---
+
+<Base
+  title="LaTeX editor with live preview in your browser | SwiftUtils"
+  description="Write LaTeX with a live typeset preview, math, templates, diagnostics and local-first autosave. No upload, no account."
+  path="/latex/editor"
+  toolId={tool.id}
+>
+  <ToolShell
+    title="LaTeX editor"
+    description="Write LaTeX, see the typeset page beside it, and take the source or a PDF away. Everything stays in this tab."
+    effect={tool.effect}
+    toolId={tool.id}
+    backHref="/latex/"
+    backLabel="LaTeX tools"
+  >
+    <LatexEditor client:only="react" />
+  </ToolShell>
+</Base>

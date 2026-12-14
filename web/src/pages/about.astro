@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const title = 'About SwiftUtils: local image, PDF and Word work, no upload';
+const title = 'About SwiftUtils: local image, PDF, Word and LaTeX work, no upload';
 const description =
-  'How SwiftUtils keeps every file in the browser tab: no upload, no account, no analytics, no external fonts, and a service worker for repeat visits.';
+  'How SwiftUtils keeps every file in the browser tab: no upload, no account, no analytics, no external fonts, a LaTeX editor that typesets locally, and a service worker for repeat visits.';
 ---
 
 <Base title={title} description={description} path="/about/">
@@ -30,6 +30,10 @@ const description =
         A PDF is compressed by re-serialising it and dropping unused objects. Embedded photos and fonts are not
         re-encoded, so an already optimised file may not shrink.
       </li>
+      <li>
+        The LaTeX editor renders a practical subset with KaTeX and is not a TeX distribution. Custom packages,
+        bibliography compilation and \includegraphics are not compiled; PDF export is the browser print dialog.
+      </li>
     </ul>
 
     <h2>What happens to a JPEG</h2>
@@ -42,8 +46,8 @@ const description =
 
     <h2>What is stored</h2>
     <p>
-      Favorites and recent tools live in this browser’s localStorage. Nothing else is persisted, and clearing site data
-      removes both lists.
+      Favorites, recent tools, your light or dark theme choice and the LaTeX draft live in this browser’s localStorage.
+      The draft is restored on your next visit. Nothing else is persisted, and clearing site data removes all of it.
     </p>
 
     <h2>Offline</h2>
@@ -57,7 +61,8 @@ const description =
       <li>Images: read and write JPEG, PNG, WebP and AVIF; GIF and BMP on the first frame.</li>
       <li>PDF: read and write PDF 1.x with pdf-lib; render pages with pdf.js.</li>
       <li>Word: read and write the .docx package (Office Open XML). Legacy .doc is refused with a reason.</li>
-      <li>Not supported: HEIC, HEIF and RAW images; encrypted PDFs; .doc files.</li>
+      <li>LaTeX: write .tex source; the live preview typesets a practical subset with KaTeX.</li>
+      <li>Not supported: HEIC, HEIF and RAW images; encrypted PDFs; .doc files. Full TeX distribution features are not supported.</li>
       <li>
         Photography on the home page by <a href="https://unsplash.com/photos/blue-lake-reflecting-towering-green-mountains-and-clear-sky-KxoWWmNbjcg">Christopher Politano</a> on Unsplash.
       </li>

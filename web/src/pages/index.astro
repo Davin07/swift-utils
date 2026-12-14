@@ -2,14 +2,15 @@
 import Base from '../layouts/Base.astro';
 import { TOOLS, toolsFor } from '../data/tools';
 
-const title = 'SwiftUtils: image, PDF and Word tools that run in your browser';
+const title = 'SwiftUtils: image, PDF, Word and LaTeX tools that run in your browser';
 const description =
-  'Compress images, merge PDFs and convert Word documents in the tab. No upload, no account, no server in between.';
+  'Compress images, merge PDFs, convert Word documents and write LaTeX in the tab. No upload, no account, no server in between.';
 
 const categories = [
   { name: 'Image', href: '/image/', count: toolsFor('image').length, blurb: 'Compress, convert, resize, crop, rotate, strip metadata, batch', catVar: '--color-cat-image', img: '/images/photo-crop.jpg', alt: 'A photograph of a blue alpine lake reflecting green mountains by Christopher Politano' },
   { name: 'PDF', href: '/pdf/', count: toolsFor('pdf').length, blurb: 'Merge, split, compress, organise, sign, watermark, inspect', catVar: '--color-cat-pdf', img: '/images/spec-pdf.jpg', alt: 'Two PDF pages with text lines' },
   { name: 'Word', href: '/word/', count: toolsFor('word').length, blurb: 'DOCX to HTML, Markdown and text, and HTML or Markdown back to DOCX', catVar: '--color-cat-word', img: '/images/spec-word.jpg', alt: 'Two Word document pages with text lines' },
+  { name: 'LaTeX', href: '/latex/', count: toolsFor('latex').length, blurb: 'Live editor, typeset preview, math, templates, diagnostics, .tex import and export', catVar: '--color-cat-latex', img: '/images/spec-latex.svg', alt: 'A typeset LaTeX page with a displayed equation' },
 ];
 
 ---
@@ -26,7 +27,7 @@ const categories = [
               <span class="hero-line muted-line">Nothing <span class="accent-word">uploaded.</span></span>
             </h1>
             <p class="hero-lede">
-              Compress images, merge PDFs and convert Word documents in the page you already have open.
+              Compress images, merge PDFs, convert Word documents and write LaTeX in the page you already have open.
             </p>
             <p class="hero-actions">
               <a class="hero-cta" href="/image/compress">Compress an image</a>
@@ -97,7 +98,7 @@ const categories = [
               <img class="cat-thumb" src={category.img} alt={category.alt} width="800" height="600" loading="lazy" />
               <span class="cat-row-title">
                 <span class="cat-row-name">{category.name}</span>
-                <span class="cat-row-count">{category.count} tools</span>
+                <span class="cat-row-count">{category.count} {category.count === 1 ? 'tool' : 'tools'}</span>
                 <span class="cat-row-arrow" aria-hidden="true">→</span>
               </span>
               <span class="cat-row-blurb">{category.blurb}</span>
@@ -156,7 +157,7 @@ const categories = [
           </div>
         </div>
         <ul class="privacy-stats">
-          <li><strong>21</strong> tools, one tab</li>
+          <li><strong>{TOOLS.length}</strong> tools, one tab</li>
           <li><strong>0</strong> uploads</li>
           <li><strong>0</strong> accounts</li>
         </ul>
